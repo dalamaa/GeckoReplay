@@ -7,13 +7,7 @@
     "api/index.mjs": {
       "runtime": "nodejs20.x",
       "maxDuration": 60,
-      "includeFiles": [
-        "public/index.html",
-        "data/replays/replay-24h-1d723a2f0586.json",
-        "data/replays/replay-3d-8bcaa4ddbbf8.json",
-        "data/replays/replay-7d-4c6e347c2982.json",
-        "data/replays/replay-30d-f0dd882c7119.json"
-      ]
+      "includeFiles": "{public/index.html,data/replays/*.json}"
     }
   },
   "routes": [
