@@ -5,18 +5,17 @@
   "outputDirectory": "public",
   "functions": {
     "api/index.mjs": {
-      "runtime": "nodejs20.x",
       "maxDuration": 60,
-      "includeFiles": "{public/index.html,data/replays/*.json}"
+      "includeFiles": "src/index-template.html",
+      "excludeFiles": "data/{replays/**,subscriptions.json,delivery-log.json,digest-previews/**}"
     }
   },
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/api(?:/.*)?", "dest": "/api/index.mjs" },
-    { "src": "/health", "dest": "/api/index.mjs" },
-    { "src": "/replay(?:/.*)?", "dest": "/api/index.mjs" },
-    { "src": "/r(?:/.*)?", "dest": "/api/index.mjs" },
-    { "src": "/subscribe(?:/.*)?", "dest": "/api/index.mjs" },
-    { "src": "/unsubscribe", "dest": "/api/index.mjs" }
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index.mjs" },
+    { "source": "/health", "destination": "/api/index.mjs" },
+    { "source": "/replay/:path*", "destination": "/api/index.mjs" },
+    { "source": "/r/:path*", "destination": "/api/index.mjs" },
+    { "source": "/subscribe/:path*", "destination": "/api/index.mjs" },
+    { "source": "/unsubscribe", "destination": "/api/index.mjs" }
   ]
 }

@@ -21,9 +21,14 @@ loadEnvFile();
 const config = getConfig();
 const rootDirectory = path.dirname(fileURLToPath(import.meta.url));
 const publicDirectory = path.resolve(rootDirectory, '../public');
+const indexTemplatePath = path.join(publicDirectory, 'index.html');
 const client = new CoinGeckoClient(config);
 const productionStorage = config.postgresUrl ? new ProductionStorage(config.postgresUrl) : null;
-const replayStore = new ReplayStore(undefined, { storage: productionStorage });
+const localReplayDirectory = path.resolve(process.cwd(), 'data/replays');
+const productionSeedDirectory = path.resolve(process.cwd(), 'data/seed-replays');
+const replayDirectory = productionStorage ? path.join('/tmp', 'gecko-replay-replays') : localReplayDirectory;
+const seedDirectory = productionStorage ? productionSeedDirectory : localReplayDirectory;
+const replayStore = new ReplayStore(replayDirectory, { storage: productionStorage, seedDirectory });
 const replayService = new ReplayService({ client, config, store: replayStore });
 const subscriptionStore = new SubscriptionStore(undefined, { storage: productionStorage });
 const emailProvider = emailProviderFor(config);
@@ -51,7 +56,7 @@ function requestBaseUrl(request) {
 }
 
 async function sendIndex(response, { statusCode = 200, title = 'GeckoReplay — What you missed in crypto', description = 'Swipe through the biggest crypto market developments in chronological order.', url = '', image = '' } = {}) {
-  let body = await fs.readFile(path.join(publicDirectory, 'index.html'), 'utf8');
+  let body = await fs.readFile(indexTemplatePath, 'utf8');
   const meta = `\n    <meta property="og:title" content="${escapeHtml(title)}">\n    <meta property="og:description" content="${escapeHtml(description)}">\n    <meta property="og:type" content="article">\n    ${url ? `<meta property="og:url" content="${escapeHtml(url)}">` : ''}\n    ${image ? `<meta property="og:image" content="${escapeHtml(image)}">` : ''}\n    <meta name="twitter:card" content="summary_large_image">\n    <meta name="twitter:title" content="${escapeHtml(title)}">\n    <meta name="twitter:description" content="${escapeHtml(description)}">\n    ${image ? `<meta name="twitter:image" content="${escapeHtml(image)}">` : ''}`;
   body = body.replace(/<title>[^<]*<\/title>/u, `<title>${escapeHtml(title)}</title>${meta}`);
   response.writeHead(statusCode, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });

@@ -2,6 +2,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const REPLAY_ID = /^replay-[a-z0-9-]+$/u;
+const SEED_REPLAY_IDS = new Set([
+  'replay-24h-1d723a2f0586',
+  'replay-3d-8bcaa4ddbbf8',
+  'replay-7d-4c6e347c2982',
+  'replay-30d-f0dd882c7119',
+]);
 
 function hasCopiedPoolEvidence(card) {
   if (!['solana-pool-volume-leaderboard', 'solana-pool-activity-change'].includes(card?.ruleId)) return false;
@@ -68,7 +74,7 @@ export class ReplayStore {
     assertReplayId(replayId);
     if (this.storage) {
       const stored = await this.storage.readReplay(replayId);
-      return stored || this.readFromDirectory(this.seedDirectory, replayId);
+      return stored || (SEED_REPLAY_IDS.has(replayId) ? this.readFromDirectory(this.seedDirectory, replayId) : null);
     }
     try {
       const contents = await fs.readFile(this.filePath(replayId), 'utf8');
@@ -82,7 +88,7 @@ export class ReplayStore {
   async list() {
     if (this.storage) {
       const stored = await this.storage.listReplays();
-      const seeded = await this.listFromDirectory(this.seedDirectory);
+      const seeded = (await Promise.all([...SEED_REPLAY_IDS].map((replayId) => this.readFromDirectory(this.seedDirectory, replayId)))).filter(Boolean);
       const byId = new Map(seeded.map((replay) => [replay.replayId, replay]));
       for (const replay of stored) byId.set(replay.replayId, replay);
       return [...byId.values()].sort((a, b) => String(b.generatedAt).localeCompare(String(a.generatedAt)));

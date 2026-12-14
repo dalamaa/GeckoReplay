@@ -90,9 +90,9 @@ Import the GitHub repository into Vercel with the following settings:
 - **Install command:** `npm ci`
 - **Build command:** `npm run build`
 - **Output directory:** `public`
-- **Node.js runtime:** 20.x for `api/index.mjs`
+- **Node.js runtime:** Node.js 24.x, pinned in `package.json`
 
-`vercel.json` routes API, replay and confirmation paths to the serverless entry point while allowing static files in `public/` to be served directly. Direct immutable replay and card links remain valid on refresh. No custom domain, DNS, VPS or Nginx configuration is required.
+`vercel.json` rewrites API, replay and confirmation paths to the serverless entry point while allowing static files in `public/` to be served directly. Direct immutable replay and card links remain valid on refresh. No custom domain, DNS, VPS or Nginx configuration is required.
 
 Before importing, install a Postgres integration from the [Vercel Marketplace](https://vercel.com/marketplace/category/database), preferably Neon, and add the production environment variables below. Vercel’s current guidance uses Marketplace providers for new Postgres projects; Vercel Postgres itself is no longer available for new projects.
 

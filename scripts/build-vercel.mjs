@@ -10,7 +10,7 @@ const expected = new Map([
   ['30d', 'replay-30d-f0dd882c7119'],
 ]);
 for (const [period, replayId] of expected) {
-  const filePath = path.resolve('data/replays', `${replayId}.json`);
+  const filePath = path.resolve('data/seed-replays', `${replayId}.json`);
   const replay = JSON.parse(await fs.readFile(filePath, 'utf8'));
   assert.equal(replay.period, period);
   assert.equal(replay.replayId, replayId);

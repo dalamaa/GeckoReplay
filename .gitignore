@@ -15,3 +15,5 @@ data/replays/*.json
 data/subscriptions.json
 data/delivery-log.json
 data/digest-previews/
+.vercel
+.env*.local
