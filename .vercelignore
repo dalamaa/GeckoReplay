@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/replays/*.json
+!data/replays/replay-24h-1d723a2f0586.json
+!data/replays/replay-3d-8bcaa4ddbbf8.json
+!data/replays/replay-7d-4c6e347c2982.json
+!data/replays/replay-30d-f0dd882c7119.json
+data/subscriptions.json
+data/delivery-log.json
+data/digest-previews/
+data/replays/*.tmp

@@ -1,0 +1,32 @@
+{
+  "name": "gecko-replay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GeckoReplay deterministic historical market replay service",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "preview": "node src/server.mjs",
+    "build": "node scripts/build-vercel.mjs",
+    "check": "for file in src/*.mjs scripts/*.mjs api/*.mjs; do node --check \"$file\" || exit 1; done",
+    "test:engine": "node scripts/test-engine.mjs",
+    "test:historical": "node scripts/test-historical-data.mjs",
+    "test:content": "node scripts/test-content-formatting.mjs",
+    "repair:pool-snapshots": "node scripts/repair-pool-snapshots.mjs",
+    "refresh:corrected-copy": "node scripts/refresh-corrected-copy.mjs",
+    "generate:samples": "node scripts/generate-samples.mjs",
+    "verify:api": "node scripts/verify-api.mjs",
+    "run:digest": "node scripts/run-digest.mjs",
+    "preview:digest": "node scripts/run-digest.mjs --preview",
+    "preview:x": "node scripts/publish-x.mjs --preview",
+    "publish:x": "node scripts/publish-x.mjs --publish",
+    "test:distribution": "node scripts/test-distribution.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.mjs": {
+      "runtime": "nodejs20.x",
+      "maxDuration": 60,
+      "includeFiles": [
+        "public/index.html",
+        "data/replays/replay-24h-1d723a2f0586.json",
+        "data/replays/replay-3d-8bcaa4ddbbf8.json",
+        "data/replays/replay-7d-4c6e347c2982.json",
+        "data/replays/replay-30d-f0dd882c7119.json"
+      ]
+    }
+  },
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/api(?:/.*)?", "dest": "/api/index.mjs" },
+    { "src": "/health", "dest": "/api/index.mjs" },
+    { "src": "/replay(?:/.*)?", "dest": "/api/index.mjs" },
+    { "src": "/r(?:/.*)?", "dest": "/api/index.mjs" },
+    { "src": "/subscribe(?:/.*)?", "dest": "/api/index.mjs" },
+    { "src": "/unsubscribe", "dest": "/api/index.mjs" }
+  ]
+}

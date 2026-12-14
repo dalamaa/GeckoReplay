@@ -1,0 +1,3195 @@
+{
+  "replayId": "replay-30d-f0dd882c7119",
+  "phase": 2,
+  "schemaVersion": "2.1",
+  "validation": {
+    "status": "validated",
+    "rejectedCards": [],
+    "correction": "pool-address-keyed-ohlcv-v1-editorial-v2",
+    "correctedFrom": "replay-30d-bfa790574c49"
+  },
+  "generatedAt": "2026-12-14T10:24:03.465Z",
+  "period": "30d",
+  "periodLabel": "Last 30 days",
+  "window": {
+    "start": "2026-11-14T09:54:07.497Z",
+    "end": "2026-12-14T09:54:07.497Z",
+    "startMs": 1794650047497,
+    "endMs": 1797242047497,
+    "granularity": "daily"
+  },
+  "summary": {
+    "marketReturn": {
+      "value": -25.390286474062222,
+      "start": 1794614400000,
+      "end": 1797206400000,
+      "coverage": 1
+    },
+    "majorReturns": {
+      "bitcoin": {
+        "value": -25.963098475970938,
+        "start": 1794614400000,
+        "end": 1797206400000,
+        "coverage": 1
+      },
+      "ethereum": {
+        "value": -15.621298193275775,
+        "start": 1794614400000,
+        "end": 1797206400000,
+        "coverage": 1
+      },
+      "solana": {
+        "value": -16.99745751664234,
+        "start": 1794614400000,
+        "end": 1797206400000,
+        "coverage": 1
+      }
+    },
+    "cardCount": 18,
+    "storyCount": 18,
+    "solana": {
+      "selectedPoolCount": 5,
+      "coveredPoolCount": 3,
+      "sufficientData": true,
+      "networkWide": false,
+      "poolNames": [
+        "CASH / USDC",
+        "SOL / USDC",
+        "SOL / USDC 0.01%"
+      ],
+      "monitoredPoolAddresses": [
+        "E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU",
+        "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+        "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj"
+      ],
+      "observedCandles": 87,
+      "expectedCandles": 90,
+      "aggregateNonOverlappingCandleVolumeUsd": 381151382.1311254,
+      "precedingAggregateNonOverlappingCandleVolumeUsd": 564672510.9737697,
+      "aggregateVolumeChangePct": -32.500453851767055,
+      "mostActivePool": {
+        "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+        "name": "SOL / USDC",
+        "observedVolumeUsd": 284525734.23555785
+      },
+      "currentPeriod": {
+        "start": "2026-11-14T09:54:07.497Z",
+        "end": "2026-12-14T09:54:07.497Z"
+      },
+      "precedingPeriod": {
+        "start": "2026-10-15T09:54:07.497Z",
+        "end": "2026-11-14T09:54:07.497Z"
+      },
+      "dataCoverage": 0.9666666666666667,
+      "coverage": 0.6
+    }
+  },
+  "cards": [
+    {
+      "cardId": "card-cfe74e518a220462",
+      "period": "30d",
+      "ruleId": "losing-streak",
+      "ruleIds": [
+        "losing-streak"
+      ],
+      "category": "developing-trends",
+      "storyType": "losing-streak",
+      "presentation": "streak",
+      "scope": "monitored universe",
+      "subject": {
+        "type": "coin",
+        "id": "litecoin",
+        "name": "Litecoin"
+      },
+      "observationTimestamp": "2026-12-05T00:00:00.000Z",
+      "eventStart": "2026-11-30T00:00:00.000Z",
+      "eventEnd": "2026-12-05T00:00:00.000Z",
+      "timestampPrecision": "day",
+      "headline": "Litecoin lost 26.59% over 5 consecutive days.",
+      "primaryMetric": {
+        "value": -26.589943620861423,
+        "unit": "percent",
+        "label": "5 consecutive daily moves",
+        "direction": "down",
+        "formatted": "26.59%"
+      },
+      "description": "Price moved from $43.73 to $32.1 across 5 consecutive daily intervals.",
+      "explanation": "Price moved from $43.73 to $32.1 across 5 consecutive daily intervals.",
+      "supportingStatistics": {
+        "consecutiveIntervals": 5,
+        "intervalLabel": "daily",
+        "intervalChangesPct": [
+          -2.1420333037953663,
+          -2.1350263365968942,
+          -3.2996916169589823,
+          -16.217619851406678,
+          -5.386843151587007
+        ],
+        "cumulativeReturnPct": -26.589943620861423,
+        "startPrice": 43.725132492070514,
+        "endPrice": 32.098644414282006,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [
+        {
+          "timestamp": "2026-11-30T00:00:00.000Z",
+          "value": 43.725132492070514
+        },
+        {
+          "timestamp": "2026-12-05T00:00:00.000Z",
+          "value": 32.098644414282006
+        }
+      ],
+      "visualization": {
+        "type": "before-after",
+        "pointCount": 2,
+        "timestamped": true,
+        "storyType": "losing-streak"
+      },
+      "evidenceAndCalculation": {
+        "condition": "losing streak",
+        "threshold": 3,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "consecutiveIntervals": 5,
+          "intervalLabel": "daily",
+          "intervalChangesPct": [
+            -2.1420333037953663,
+            -2.1350263365968942,
+            -3.2996916169589823,
+            -16.217619851406678,
+            -5.386843151587007
+          ],
+          "cumulativeReturnPct": -26.589943620861423,
+          "startPrice": 43.725132492070514,
+          "endPrice": 32.098644414282006,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 6,
+          "expectedPoints": 6,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/litecoin/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/litecoin"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 6,
+        "expectedPoints": 6,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9000000000000001,
+      "editorial": null,
+      "shareTitle": "Litecoin lost 26.59% over 5 consecutive days.",
+      "shareDescription": "Price moved from $43.73 to $32.1 across 5 consecutive daily intervals."
+    },
+    {
+      "cardId": "card-e7cf9932f1b5a8c0",
+      "period": "30d",
+      "ruleId": "volume-record",
+      "ruleIds": [
+        "volume-record"
+      ],
+      "category": "trading-activity",
+      "storyType": "volume-record",
+      "presentation": "before-after",
+      "scope": "monitored asset history",
+      "subject": {
+        "type": "coin",
+        "id": "usds",
+        "name": "USDS"
+      },
+      "observationTimestamp": "2026-12-05T00:00:00.000Z",
+      "eventStart": "2026-12-05T00:00:00.000Z",
+      "eventEnd": "2026-12-05T00:00:00.000Z",
+      "timestampPrecision": "day",
+      "headline": "USDS set its highest observed volume in the available lookback.",
+      "primaryMetric": {
+        "value": 132.63384713083047,
+        "unit": "percent",
+        "label": "increase over prior observed maximum",
+        "direction": "up",
+        "formatted": "132.63%"
+      },
+      "description": "Reported volume reached $806.02M, 132.63% above the previous observed maximum.",
+      "explanation": "Reported volume reached $806.02M, 132.63% above the previous observed maximum.",
+      "supportingStatistics": {
+        "reportedVolume": 806023007.4525708,
+        "precedingMaximumVolume": 346477100.1269102,
+        "changePct": 132.63384713083047,
+        "volumeMethod": "highest observed reported volume",
+        "lookbackObservations": 2160,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "before-after",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "volume-record"
+      },
+      "evidenceAndCalculation": {
+        "condition": "reported-volume record",
+        "threshold": 10,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "reportedVolume": 806023007.4525708,
+          "precedingMaximumVolume": 346477100.1269102,
+          "changePct": 132.63384713083047,
+          "volumeMethod": "highest observed reported volume",
+          "lookbackObservations": 2160,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 2160,
+          "expectedPoints": 2160,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/usds/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/usds"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 2160,
+        "expectedPoints": 2160,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9000000000000001,
+      "editorial": null,
+      "shareTitle": "USDS set its highest observed volume in the available lookback.",
+      "shareDescription": "Reported volume reached $806.02M, 132.63% above the previous observed maximum."
+    },
+    {
+      "cardId": "card-3a47946782038787",
+      "period": "30d",
+      "ruleId": "major-recovery",
+      "ruleIds": [
+        "major-recovery"
+      ],
+      "category": "major-cryptocurrencies",
+      "storyType": "major-recovery",
+      "presentation": null,
+      "scope": null,
+      "subject": {
+        "type": "coin",
+        "id": "bitcoin",
+        "name": "Bitcoin"
+      },
+      "observationTimestamp": "2026-12-06T00:00:00.000Z",
+      "eventStart": "2026-12-04T00:00:00.000Z",
+      "eventEnd": "2026-12-06T00:00:00.000Z",
+      "timestampPrecision": "day",
+      "headline": "Bitcoin recovered nearly 94% of its earlier losses.",
+      "primaryMetric": {
+        "value": 93.57083277230362,
+        "unit": "percent",
+        "label": "loss recovered",
+        "direction": "recovery",
+        "formatted": "93.57%"
+      },
+      "description": "Price fell from $45.98K to $42.9K before recovering to $45.78K; 93.57% of the earlier loss was recovered.",
+      "explanation": "Price fell from $45.98K to $42.9K before recovering to $45.78K; 93.57% of the earlier loss was recovered.",
+      "supportingStatistics": {
+        "assetId": "bitcoin",
+        "anchorPrice": 45979.271231600294,
+        "pivotPrice": 42902.09623023193,
+        "currentPrice": 45781.434504873454,
+        "anchorTimestamp": 1796342400000,
+        "pivotTimestamp": 1796428800000,
+        "currentTimestamp": 1796515200000,
+        "declinePct": -6.692526695058848,
+        "priceIncreaseFromLowPct": 6.711416288821178,
+        "returnFromAnchorPct": -0.43027373298355515,
+        "recoveryFractionOfLosses": 0.9357083277230362,
+        "recoveryFractionPct": 93.57083277230362,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [
+        {
+          "timestamp": "2026-12-04T00:00:00.000Z",
+          "value": 45979.271231600294
+        },
+        {
+          "timestamp": "2026-12-05T00:00:00.000Z",
+          "value": 42902.09623023193
+        },
+        {
+          "timestamp": "2026-12-06T00:00:00.000Z",
+          "value": 45781.434504873454
+        }
+      ],
+      "visualization": {
+        "type": "line",
+        "pointCount": 3,
+        "timestamped": true,
+        "storyType": null
+      },
+      "evidenceAndCalculation": {
+        "condition": "A major asset recovers at least the configured fraction of a prior decline.",
+        "threshold": 5,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "assetId": "bitcoin",
+          "anchorPrice": 45979.271231600294,
+          "pivotPrice": 42902.09623023193,
+          "currentPrice": 45781.434504873454,
+          "anchorTimestamp": 1796342400000,
+          "pivotTimestamp": 1796428800000,
+          "currentTimestamp": 1796515200000,
+          "declinePct": -6.692526695058848,
+          "priceIncreaseFromLowPct": 6.711416288821178,
+          "returnFromAnchorPct": -0.43027373298355515,
+          "recoveryFractionOfLosses": 0.9357083277230362,
+          "recoveryFractionPct": 93.57083277230362,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 3,
+          "expectedPoints": 3,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/bitcoin/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/bitcoin"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 3,
+        "expectedPoints": 3,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9750000000000001,
+      "editorial": null,
+      "shareTitle": "Bitcoin recovered nearly 94% of its earlier losses.",
+      "shareDescription": "Price fell from $45.98K to $42.9K before recovering to $45.78K; 93.57% of the earlier loss was recovered."
+    },
+    {
+      "cardId": "card-52011c414adcb34d",
+      "period": "30d",
+      "ruleId": "major-recovery",
+      "ruleIds": [
+        "major-recovery"
+      ],
+      "category": "major-cryptocurrencies",
+      "storyType": "major-recovery",
+      "presentation": null,
+      "scope": null,
+      "subject": {
+        "type": "coin",
+        "id": "ethereum",
+        "name": "Ethereum"
+      },
+      "observationTimestamp": "2026-12-06T00:00:00.000Z",
+      "eventStart": "2026-12-04T00:00:00.000Z",
+      "eventEnd": "2026-12-06T00:00:00.000Z",
+      "timestampPrecision": "day",
+      "headline": "Ethereum recovered 123% of its earlier losses.",
+      "primaryMetric": {
+        "value": 122.53686582520744,
+        "unit": "percent",
+        "label": "loss recovered",
+        "direction": "recovery",
+        "formatted": "122.54%"
+      },
+      "description": "Price fell from $1.41K to $1.32K before recovering to $1.43K; 122.54% of the earlier loss was recovered.",
+      "explanation": "Price fell from $1.41K to $1.32K before recovering to $1.43K; 122.54% of the earlier loss was recovered.",
+      "supportingStatistics": {
+        "assetId": "ethereum",
+        "anchorPrice": 1406.263609718003,
+        "pivotPrice": 1320.505284307117,
+        "currentPrice": 1425.590848449799,
+        "anchorTimestamp": 1796342400000,
+        "pivotTimestamp": 1796428800000,
+        "currentTimestamp": 1796515200000,
+        "declinePct": -6.098310787412248,
+        "priceIncreaseFromLowPct": 7.957981341802918,
+        "returnFromAnchorPct": 1.3743681197632494,
+        "recoveryFractionOfLosses": 1.2253686582520744,
+        "recoveryFractionPct": 122.53686582520744,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [
+        {
+          "timestamp": "2026-12-04T00:00:00.000Z",
+          "value": 1406.263609718003
+        },
+        {
+          "timestamp": "2026-12-05T00:00:00.000Z",
+          "value": 1320.505284307117
+        },
+        {
+          "timestamp": "2026-12-06T00:00:00.000Z",
+          "value": 1425.590848449799
+        }
+      ],
+      "visualization": {
+        "type": "line",
+        "pointCount": 3,
+        "timestamped": true,
+        "storyType": null
+      },
+      "evidenceAndCalculation": {
+        "condition": "A major asset recovers at least the configured fraction of a prior decline.",
+        "threshold": 5,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "assetId": "ethereum",
+          "anchorPrice": 1406.263609718003,
+          "pivotPrice": 1320.505284307117,
+          "currentPrice": 1425.590848449799,
+          "anchorTimestamp": 1796342400000,
+          "pivotTimestamp": 1796428800000,
+          "currentTimestamp": 1796515200000,
+          "declinePct": -6.098310787412248,
+          "priceIncreaseFromLowPct": 7.957981341802918,
+          "returnFromAnchorPct": 1.3743681197632494,
+          "recoveryFractionOfLosses": 1.2253686582520744,
+          "recoveryFractionPct": 122.53686582520744,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 3,
+          "expectedPoints": 3,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/ethereum/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/ethereum"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 3,
+        "expectedPoints": 3,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9750000000000001,
+      "editorial": null,
+      "shareTitle": "Ethereum recovered 123% of its earlier losses.",
+      "shareDescription": "Price fell from $1.41K to $1.32K before recovering to $1.43K; 122.54% of the earlier loss was recovered."
+    },
+    {
+      "cardId": "card-1696ca5c5dbd2771",
+      "period": "30d",
+      "ruleId": "global-recovery",
+      "ruleIds": [
+        "global-recovery"
+      ],
+      "category": "overall-market",
+      "storyType": "global-recovery",
+      "presentation": null,
+      "scope": null,
+      "subject": {
+        "type": "global",
+        "id": "global-market",
+        "name": "Global crypto market"
+      },
+      "observationTimestamp": "2026-12-07T00:00:00.000Z",
+      "eventStart": "2026-12-05T00:00:00.000Z",
+      "eventEnd": "2026-12-07T00:00:00.000Z",
+      "timestampPrecision": "day",
+      "headline": "Global crypto market recovered 162% of its earlier losses.",
+      "primaryMetric": {
+        "value": 161.5212850079579,
+        "unit": "percent",
+        "label": "loss recovered",
+        "direction": "recovery",
+        "formatted": "161.52%"
+      },
+      "description": "Market cap fell from $1.75T to $1.69T before recovering to $1.79T; 161.52% of the earlier loss was recovered.",
+      "explanation": "Market cap fell from $1.75T to $1.69T before recovering to $1.79T; 161.52% of the earlier loss was recovered.",
+      "supportingStatistics": {
+        "anchorMarketCap": 1750381999086.0806,
+        "pivotMarketCap": 1689151489924.9927,
+        "currentMarketCap": 1788051795138.8972,
+        "anchorTimestamp": 1796428800000,
+        "pivotTimestamp": 1796515200000,
+        "currentTimestamp": 1796601600000,
+        "declinePct": -3.498122649402126,
+        "priceIncreaseFromLowPct": 5.855028740986176,
+        "returnFromAnchorPct": 2.1520900050666096,
+        "recoveryFractionOfLosses": 1.615212850079579,
+        "recoveryFractionPct": 161.5212850079579,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [
+        {
+          "timestamp": "2026-12-05T00:00:00.000Z",
+          "value": 1750381999086.0806
+        },
+        {
+          "timestamp": "2026-12-06T00:00:00.000Z",
+          "value": 1689151489924.9927
+        },
+        {
+          "timestamp": "2026-12-07T00:00:00.000Z",
+          "value": 1788051795138.8972
+        }
+      ],
+      "visualization": {
+        "type": "line",
+        "pointCount": 3,
+        "timestamped": true,
+        "storyType": null
+      },
+      "evidenceAndCalculation": {
+        "condition": "A qualifying decline is followed by a recovery of at least the configured fraction.",
+        "threshold": 3,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "anchorMarketCap": 1750381999086.0806,
+          "pivotMarketCap": 1689151489924.9927,
+          "currentMarketCap": 1788051795138.8972,
+          "anchorTimestamp": 1796428800000,
+          "pivotTimestamp": 1796515200000,
+          "currentTimestamp": 1796601600000,
+          "declinePct": -3.498122649402126,
+          "priceIncreaseFromLowPct": 5.855028740986176,
+          "returnFromAnchorPct": 2.1520900050666096,
+          "recoveryFractionOfLosses": 1.615212850079579,
+          "recoveryFractionPct": 161.5212850079579,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 3,
+          "expectedPoints": 3,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/global/market_cap_chart"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/global"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 3,
+        "expectedPoints": 3,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 1,
+      "editorial": null,
+      "shareTitle": "Global crypto market recovered 162% of its earlier losses.",
+      "shareDescription": "Market cap fell from $1.75T to $1.69T before recovering to $1.79T; 161.52% of the earlier loss was recovered."
+    },
+    {
+      "cardId": "card-5cc6a0a24a02cc07",
+      "period": "30d",
+      "ruleId": "major-surrenders-gains",
+      "ruleIds": [
+        "major-surrenders-gains"
+      ],
+      "category": "major-cryptocurrencies",
+      "storyType": "major-surrenders-gains",
+      "presentation": null,
+      "scope": null,
+      "subject": {
+        "type": "coin",
+        "id": "ethereum",
+        "name": "Ethereum"
+      },
+      "observationTimestamp": "2026-12-10T00:00:00.000Z",
+      "eventStart": "2026-12-08T00:00:00.000Z",
+      "eventEnd": "2026-12-10T00:00:00.000Z",
+      "timestampPrecision": "day",
+      "headline": "Ethereum gave back nearly 80% of an earlier rally.",
+      "primaryMetric": {
+        "value": 80.15330123322704,
+        "unit": "percent",
+        "label": "gain surrendered",
+        "direction": "reversal",
+        "formatted": "80.15%"
+      },
+      "description": "Price rose from $1.43K to $1.51K before falling to $1.45K; 80.15% of the earlier gain was surrendered.",
+      "explanation": "Price rose from $1.43K to $1.51K before falling to $1.45K; 80.15% of the earlier gain was surrendered.",
+      "supportingStatistics": {
+        "assetId": "ethereum",
+        "anchorPrice": 1434.2835822482118,
+        "pivotPrice": 1510.057325064444,
+        "currentPrice": 1449.3221687292587,
+        "anchorTimestamp": 1796688000000,
+        "pivotTimestamp": 1796774400000,
+        "currentTimestamp": 1796860800000,
+        "rallyPct": 5.283037730757425,
+        "priceDeclineFromPeakPct": -4.022043092476201,
+        "returnFromAnchorPct": 1.048508584158384,
+        "surrenderFractionOfGains": 0.8015330123322704,
+        "surrenderFractionPct": 80.15330123322704,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [
+        {
+          "timestamp": "2026-12-08T00:00:00.000Z",
+          "value": 1434.2835822482118
+        },
+        {
+          "timestamp": "2026-12-09T00:00:00.000Z",
+          "value": 1510.057325064444
+        },
+        {
+          "timestamp": "2026-12-10T00:00:00.000Z",
+          "value": 1449.3221687292587
+        }
+      ],
+      "visualization": {
+        "type": "line",
+        "pointCount": 3,
+        "timestamped": true,
+        "storyType": null
+      },
+      "evidenceAndCalculation": {
+        "condition": "A major asset gives back at least the configured fraction of a prior rally.",
+        "threshold": 5,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "assetId": "ethereum",
+          "anchorPrice": 1434.2835822482118,
+          "pivotPrice": 1510.057325064444,
+          "currentPrice": 1449.3221687292587,
+          "anchorTimestamp": 1796688000000,
+          "pivotTimestamp": 1796774400000,
+          "currentTimestamp": 1796860800000,
+          "rallyPct": 5.283037730757425,
+          "priceDeclineFromPeakPct": -4.022043092476201,
+          "returnFromAnchorPct": 1.048508584158384,
+          "surrenderFractionOfGains": 0.8015330123322704,
+          "surrenderFractionPct": 80.15330123322704,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 3,
+          "expectedPoints": 3,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/ethereum/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/ethereum"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 3,
+        "expectedPoints": 3,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9750000000000001,
+      "editorial": null,
+      "shareTitle": "Ethereum gave back nearly 80% of an earlier rally.",
+      "shareDescription": "Price rose from $1.43K to $1.51K before falling to $1.45K; 80.15% of the earlier gain was surrendered."
+    },
+    {
+      "cardId": "card-bc43bb359dfea46a",
+      "period": "30d",
+      "ruleId": "winning-streak",
+      "ruleIds": [
+        "winning-streak"
+      ],
+      "category": "developing-trends",
+      "storyType": "winning-streak",
+      "presentation": "streak",
+      "scope": "monitored universe",
+      "subject": {
+        "type": "coin",
+        "id": "litecoin",
+        "name": "Litecoin"
+      },
+      "observationTimestamp": "2026-12-12T00:00:00.000Z",
+      "eventStart": "2026-12-05T00:00:00.000Z",
+      "eventEnd": "2026-12-12T00:00:00.000Z",
+      "timestampPrecision": "day",
+      "headline": "Litecoin gained 24.99% over 7 consecutive days.",
+      "primaryMetric": {
+        "value": 24.993584237876306,
+        "unit": "percent",
+        "label": "7 consecutive daily moves",
+        "direction": "up",
+        "formatted": "24.99%"
+      },
+      "description": "Price moved from $32.1 to $40.12 across 7 consecutive daily intervals.",
+      "explanation": "Price moved from $32.1 to $40.12 across 7 consecutive daily intervals.",
+      "supportingStatistics": {
+        "consecutiveIntervals": 7,
+        "intervalLabel": "daily",
+        "intervalChangesPct": [
+          6.37692635400213,
+          2.802963226855666,
+          0.1540880165214945,
+          1.7424254900336968,
+          0.36350064128122933,
+          8.400795649588144,
+          3.09927532797789
+        ],
+        "cumulativeReturnPct": 24.993584237876306,
+        "startPrice": 32.098644414282006,
+        "endPrice": 40.121246145181956,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [
+        {
+          "timestamp": "2026-12-05T00:00:00.000Z",
+          "value": 32.098644414282006
+        },
+        {
+          "timestamp": "2026-12-12T00:00:00.000Z",
+          "value": 40.121246145181956
+        }
+      ],
+      "visualization": {
+        "type": "before-after",
+        "pointCount": 2,
+        "timestamped": true,
+        "storyType": "winning-streak"
+      },
+      "evidenceAndCalculation": {
+        "condition": "winning streak",
+        "threshold": 3,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "consecutiveIntervals": 7,
+          "intervalLabel": "daily",
+          "intervalChangesPct": [
+            6.37692635400213,
+            2.802963226855666,
+            0.1540880165214945,
+            1.7424254900336968,
+            0.36350064128122933,
+            8.400795649588144,
+            3.09927532797789
+          ],
+          "cumulativeReturnPct": 24.993584237876306,
+          "startPrice": 32.098644414282006,
+          "endPrice": 40.121246145181956,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 8,
+          "expectedPoints": 8,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/litecoin/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/litecoin"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 8,
+        "expectedPoints": 8,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9000000000000001,
+      "editorial": null,
+      "shareTitle": "Litecoin gained 24.99% over 7 consecutive days.",
+      "shareDescription": "Price moved from $32.1 to $40.12 across 7 consecutive daily intervals."
+    },
+    {
+      "cardId": "card-115c51ed96748128",
+      "period": "30d",
+      "ruleId": "recovery-from-low-story",
+      "ruleIds": [
+        "recovery-from-low-story"
+      ],
+      "category": "developing-trends",
+      "storyType": "recovery-from-low-story",
+      "presentation": "before-after",
+      "scope": "monitored asset history",
+      "subject": {
+        "type": "coin",
+        "id": "monero",
+        "name": "Monero"
+      },
+      "observationTimestamp": "2026-12-14T00:00:00.000Z",
+      "eventStart": "2026-12-05T00:00:00.000Z",
+      "eventEnd": "2026-12-14T00:00:00.000Z",
+      "timestampPrecision": "day",
+      "headline": "Monero recovered 41.73% from its recent low.",
+      "primaryMetric": {
+        "value": 41.72512786580768,
+        "unit": "percent",
+        "label": "rise from period low",
+        "direction": "up",
+        "formatted": "41.73%"
+      },
+      "description": "Price moved from $241 to $342 after falling 51.25% from the period start.",
+      "explanation": "Price moved from $241 to $342 after falling 51.25% from the period start.",
+      "supportingStatistics": {
+        "lowPrice": 241.4719211814915,
+        "lowTimestamp": 1796428800000,
+        "endPrice": 342.22638905449116,
+        "endTimestamp": 1797206400000,
+        "declineFromStartPct": -51.25259564757514,
+        "recoveryFromLowPct": 41.72512786580768,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [
+        {
+          "timestamp": "2026-12-05T00:00:00.000Z",
+          "value": 241.4719211814915
+        },
+        {
+          "timestamp": "2026-12-14T00:00:00.000Z",
+          "value": 342.22638905449116
+        }
+      ],
+      "visualization": {
+        "type": "before-after",
+        "pointCount": 2,
+        "timestamped": true,
+        "storyType": "recovery-from-low-story"
+      },
+      "evidenceAndCalculation": {
+        "condition": "recovery from low",
+        "threshold": 10,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "lowPrice": 241.4719211814915,
+          "lowTimestamp": 1796428800000,
+          "endPrice": 342.22638905449116,
+          "endTimestamp": 1797206400000,
+          "declineFromStartPct": -51.25259564757514,
+          "recoveryFromLowPct": 41.72512786580768,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 30,
+          "expectedPoints": 30,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/monero/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/monero"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 30,
+        "expectedPoints": 30,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9000000000000001,
+      "editorial": null,
+      "shareTitle": "Monero recovered 41.73% from its recent low.",
+      "shareDescription": "Price moved from $241 to $342 after falling 51.25% from the period start."
+    },
+    {
+      "cardId": "card-a5937f5abdd1edfc",
+      "period": "30d",
+      "ruleId": "period-low-story",
+      "ruleIds": [
+        "period-low-story"
+      ],
+      "category": "significant-events",
+      "storyType": "period-low-story",
+      "presentation": "before-after",
+      "scope": "monitored asset history",
+      "subject": {
+        "type": "coin",
+        "id": "near",
+        "name": "NEAR Protocol"
+      },
+      "observationTimestamp": "2026-12-14T00:00:00.000Z",
+      "eventStart": "2026-11-15T00:00:00.000Z",
+      "eventEnd": "2026-12-14T00:00:00.000Z",
+      "timestampPrecision": "day",
+      "headline": "NEAR Protocol finished at a new period low.",
+      "primaryMetric": {
+        "value": -22.535040814254323,
+        "unit": "percent",
+        "label": "move from period start",
+        "direction": "low",
+        "formatted": "22.54%"
+      },
+      "description": "The latest observed price was $2.49 versus $3.22 at the period start.",
+      "explanation": "The latest observed price was $2.49 versus $3.22 at the period start.",
+      "supportingStatistics": {
+        "periodLowPrice": 2.4911546986234088,
+        "periodLowTimestamp": 1797206400000,
+        "startPrice": 3.215847171170789,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [
+        {
+          "timestamp": "2026-11-15T00:00:00.000Z",
+          "value": 3.215847171170789
+        },
+        {
+          "timestamp": "2026-12-14T00:00:00.000Z",
+          "value": 2.4911546986234088
+        }
+      ],
+      "visualization": {
+        "type": "before-after",
+        "pointCount": 2,
+        "timestamped": true,
+        "storyType": "period-low-story"
+      },
+      "evidenceAndCalculation": {
+        "condition": "period low",
+        "threshold": 1,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "periodLowPrice": 2.4911546986234088,
+          "periodLowTimestamp": 1797206400000,
+          "startPrice": 3.215847171170789,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 30,
+          "expectedPoints": 30,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/near/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/near"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 30,
+        "expectedPoints": 30,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9000000000000001,
+      "editorial": null,
+      "shareTitle": "NEAR Protocol finished at a new period low.",
+      "shareDescription": "The latest observed price was $2.49 versus $3.22 at the period start."
+    },
+    {
+      "cardId": "card-5e983be14b0a13a0",
+      "period": "30d",
+      "ruleId": "rank-resilience",
+      "ruleIds": [
+        "rank-resilience"
+      ],
+      "category": "comparisons",
+      "storyType": "rank-resilience",
+      "presentation": "comparison",
+      "scope": "monitored universe",
+      "subject": {
+        "type": "coin",
+        "id": "bitcoin",
+        "name": "Bitcoin"
+      },
+      "observationTimestamp": "2026-12-14T09:54:07.497Z",
+      "eventStart": "2026-11-14T09:54:07.497Z",
+      "eventEnd": "2026-12-14T09:54:07.497Z",
+      "timestampPrecision": "day",
+      "headline": "Bitcoin held a top monitored rank despite a price decline.",
+      "primaryMetric": {
+        "value": -25.91754098561389,
+        "unit": "percent",
+        "label": "period price change",
+        "direction": "down",
+        "formatted": "25.92%"
+      },
+      "description": "Bitcoin changed -25.92% and ended 1st among monitored market caps.",
+      "explanation": "Bitcoin changed -25.92% and ended 1st among monitored market caps.",
+      "supportingStatistics": {
+        "priceChangePct": -25.91754098561389,
+        "startRank": 1,
+        "endRank": 1,
+        "averageReportedVolumeUsd": 39218673137.61156,
+        "rankingScope": "monitored universe market-cap rank",
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "before-after",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "rank-resilience"
+      },
+      "evidenceAndCalculation": {
+        "condition": "rank resilience",
+        "threshold": 5,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "priceChangePct": -25.91754098561389,
+          "startRank": 1,
+          "endRank": 1,
+          "averageReportedVolumeUsd": 39218673137.61156,
+          "rankingScope": "monitored universe market-cap rank",
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 2,
+          "expectedPoints": 2,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/bitcoin/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/bitcoin"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 2,
+        "expectedPoints": 2,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9750000000000001,
+      "editorial": null,
+      "shareTitle": "Bitcoin held a top monitored rank despite a price decline.",
+      "shareDescription": "Bitcoin changed -25.92% and ended 1st among monitored market caps."
+    },
+    {
+      "cardId": "card-c7f5af978492c4f5",
+      "period": "30d",
+      "ruleId": "btc-relative-performance",
+      "ruleIds": [
+        "btc-relative-performance"
+      ],
+      "category": "comparisons",
+      "storyType": "btc-relative-performance",
+      "presentation": "comparison",
+      "scope": "monitored universe",
+      "subject": {
+        "type": "coin",
+        "id": "usds",
+        "name": "USDS"
+      },
+      "observationTimestamp": "2026-12-14T09:54:07.497Z",
+      "eventStart": "2026-11-14T09:54:07.497Z",
+      "eventEnd": "2026-12-14T09:54:07.497Z",
+      "timestampPrecision": "day",
+      "headline": "USDS outperformed Bitcoin by 26.02%.",
+      "primaryMetric": {
+        "value": 26.024008246517823,
+        "unit": "percentage-points",
+        "label": "outperformance versus Bitcoin",
+        "direction": "up",
+        "formatted": "26.02 percentage points"
+      },
+      "description": "USDS changed +0.06%; Bitcoin changed -25.96%.",
+      "explanation": "USDS changed +0.06%; Bitcoin changed -25.96%.",
+      "supportingStatistics": {
+        "assetReturnPct": 0.06090977054688477,
+        "bitcoinReturnPct": -25.963098475970938,
+        "spreadPctPoints": 26.024008246517823,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "before-after",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "btc-relative-performance"
+      },
+      "evidenceAndCalculation": {
+        "condition": "Bitcoin comparison",
+        "threshold": 8,
+        "thresholdUnit": "percentage-points",
+        "calculation": {
+          "assetReturnPct": 0.06090977054688477,
+          "bitcoinReturnPct": -25.963098475970938,
+          "spreadPctPoints": 26.024008246517823,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 2,
+          "expectedPoints": 2,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/usds/market_chart/range"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/coins/usds"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 2,
+        "expectedPoints": 2,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9000000000000001,
+      "editorial": null,
+      "shareTitle": "USDS outperformed Bitcoin by 26.02%.",
+      "shareDescription": "USDS changed +0.06%; Bitcoin changed -25.96%."
+    },
+    {
+      "cardId": "card-540673a5e7a87792",
+      "period": "30d",
+      "ruleId": "period-overview",
+      "ruleIds": [
+        "period-overview"
+      ],
+      "category": "overall-market",
+      "storyType": "period-overview",
+      "presentation": "market-overview",
+      "scope": "global market plus monitored assets",
+      "subject": {
+        "type": "global",
+        "id": "global-market",
+        "name": "Global crypto market"
+      },
+      "observationTimestamp": "2026-12-14T09:54:07.497Z",
+      "eventStart": "2026-11-14T09:54:07.497Z",
+      "eventEnd": "2026-12-14T09:54:07.497Z",
+      "timestampPrecision": "day",
+      "headline": "Crypto fell 25.39% over the last 30 days.",
+      "primaryMetric": {
+        "value": -25.390286474062222,
+        "unit": "percent",
+        "label": "period market-cap change",
+        "direction": "down",
+        "formatted": "25.39%"
+      },
+      "description": "2 of 20 monitored assets gained; Bitcoin -25.96%, Ethereum -15.62%, and Solana -17%.",
+      "explanation": "2 of 20 monitored assets gained; Bitcoin -25.96%, Ethereum -15.62%, and Solana -17%.",
+      "supportingStatistics": {
+        "marketReturnPct": -25.390286474062222,
+        "bitcoinReturnPct": -25.963098475970938,
+        "ethereumReturnPct": -15.621298193275775,
+        "solanaReturnPct": -16.99745751664234,
+        "rising": 2,
+        "falling": 18,
+        "flat": 0,
+        "coveredAssets": 20,
+        "periodStart": 1794650047497,
+        "periodEnd": 1797242047497,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "market-overview",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "period-overview"
+      },
+      "evidenceAndCalculation": {
+        "condition": "period overview",
+        "threshold": 1,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "marketReturnPct": -25.390286474062222,
+          "bitcoinReturnPct": -25.963098475970938,
+          "ethereumReturnPct": -15.621298193275775,
+          "solanaReturnPct": -16.99745751664234,
+          "rising": 2,
+          "falling": 18,
+          "flat": 0,
+          "coveredAssets": 20,
+          "periodStart": 1794650047497,
+          "periodEnd": 1797242047497,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 22,
+          "expectedPoints": 22,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/global/market_cap_chart"
+        ],
+        "links": [
+          "https://www.coingecko.com/en/global"
+        ]
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 22,
+        "expectedPoints": 22,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 1.18,
+      "editorial": null,
+      "shareTitle": "Crypto fell 25.39% over the last 30 days.",
+      "shareDescription": "2 of 20 monitored assets gained; Bitcoin -25.96%, Ethereum -15.62%, and Solana -17%."
+    },
+    {
+      "cardId": "card-3664542ca81dc082",
+      "period": "30d",
+      "ruleId": "period-performance-gainers",
+      "ruleIds": [
+        "period-performance-gainers"
+      ],
+      "category": "performance-leaderboard",
+      "storyType": "period-performance-gainers",
+      "presentation": "leaderboard",
+      "scope": "monitored universe",
+      "subject": {
+        "type": "group",
+        "id": "period-gainers",
+        "name": "Monitored-period gainers"
+      },
+      "observationTimestamp": "2026-12-14T09:54:07.497Z",
+      "eventStart": "2026-11-14T09:54:07.497Z",
+      "eventEnd": "2026-12-14T09:54:07.497Z",
+      "timestampPrecision": "day",
+      "headline": "USDS was the biggest monitored gainer over the last 30 days at +0.06%.",
+      "primaryMetric": {
+        "value": 0.06090977054688477,
+        "unit": "percent",
+        "label": "largest monitored gain",
+        "direction": "up",
+        "formatted": "0.06%"
+      },
+      "description": "USDS +0.06%; Ethena USDe +0.01%. Ranked by matching-period return.",
+      "explanation": "USDS +0.06%; Ethena USDe +0.01%. Ranked by matching-period return.",
+      "supportingStatistics": {
+        "entries": [
+          {
+            "rank": 1,
+            "id": "usds",
+            "name": "USDS",
+            "changePct": 0.06090977054688477,
+            "marketCapRank": 14
+          },
+          {
+            "rank": 2,
+            "id": "ethena-usde",
+            "name": "Ethena USDe",
+            "changePct": 0.0069321218033755435,
+            "marketCapRank": 18
+          }
+        ],
+        "coveredAssets": 20,
+        "rankingScope": "monitored universe",
+        "periodStart": 1794650047497,
+        "periodEnd": 1797242047497,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "leaderboard",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "period-performance-gainers"
+      },
+      "evidenceAndCalculation": {
+        "condition": "period gainers",
+        "threshold": 5,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "entries": [
+            {
+              "rank": 1,
+              "id": "usds",
+              "name": "USDS",
+              "changePct": 0.06090977054688477,
+              "marketCapRank": 14
+            },
+            {
+              "rank": 2,
+              "id": "ethena-usde",
+              "name": "Ethena USDe",
+              "changePct": 0.0069321218033755435,
+              "marketCapRank": 18
+            }
+          ],
+          "coveredAssets": 20,
+          "rankingScope": "monitored universe",
+          "periodStart": 1794650047497,
+          "periodEnd": 1797242047497,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 20,
+          "expectedPoints": 20,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/period-gainers/market_chart/range"
+        ],
+        "links": []
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 20,
+        "expectedPoints": 20,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.4854818793492196,
+      "editorial": null,
+      "shareTitle": "USDS was the biggest monitored gainer over the last 30 days at +0.06%.",
+      "shareDescription": "USDS +0.06%; Ethena USDe +0.01%. Ranked by matching-period return."
+    },
+    {
+      "cardId": "card-200e83f0d4d3da09",
+      "period": "30d",
+      "ruleId": "period-performance-losers",
+      "ruleIds": [
+        "period-performance-losers"
+      ],
+      "category": "performance-leaderboard",
+      "storyType": "period-performance-losers",
+      "presentation": "leaderboard",
+      "scope": "monitored universe",
+      "subject": {
+        "type": "group",
+        "id": "period-losers",
+        "name": "Monitored-period losers"
+      },
+      "observationTimestamp": "2026-12-14T09:54:07.497Z",
+      "eventStart": "2026-11-14T09:54:07.497Z",
+      "eventEnd": "2026-12-14T09:54:07.497Z",
+      "timestampPrecision": "day",
+      "headline": "Bitcoin was the biggest monitored loser over the last 30 days at −25.96%.",
+      "primaryMetric": {
+        "value": -25.963098475970938,
+        "unit": "percent",
+        "label": "largest monitored decline",
+        "direction": "down",
+        "formatted": "25.96%"
+      },
+      "description": "Bitcoin −25.96%; Monero −25.56%; BNB −22.44%; Solana −17%; Chainlink −16.83%. Ranked by matching-period return.",
+      "explanation": "Bitcoin −25.96%; Monero −25.56%; BNB −22.44%; Solana −17%; Chainlink −16.83%. Ranked by matching-period return.",
+      "supportingStatistics": {
+        "entries": [
+          {
+            "rank": 1,
+            "id": "bitcoin",
+            "name": "Bitcoin",
+            "changePct": -25.963098475970938,
+            "marketCapRank": 1
+          },
+          {
+            "rank": 2,
+            "id": "monero",
+            "name": "Monero",
+            "changePct": -25.563955546459198,
+            "marketCapRank": 15
+          },
+          {
+            "rank": 3,
+            "id": "binancecoin",
+            "name": "BNB",
+            "changePct": -22.43968696619992,
+            "marketCapRank": 5
+          },
+          {
+            "rank": 4,
+            "id": "solana",
+            "name": "Solana",
+            "changePct": -16.99745751664234,
+            "marketCapRank": 7
+          },
+          {
+            "rank": 5,
+            "id": "chainlink",
+            "name": "Chainlink",
+            "changePct": -16.831163626640528,
+            "marketCapRank": 17
+          }
+        ],
+        "coveredAssets": 20,
+        "rankingScope": "monitored universe",
+        "periodStart": 1794650047497,
+        "periodEnd": 1797242047497,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "leaderboard",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "period-performance-losers"
+      },
+      "evidenceAndCalculation": {
+        "condition": "period losers",
+        "threshold": 5,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "entries": [
+            {
+              "rank": 1,
+              "id": "bitcoin",
+              "name": "Bitcoin",
+              "changePct": -25.963098475970938,
+              "marketCapRank": 1
+            },
+            {
+              "rank": 2,
+              "id": "monero",
+              "name": "Monero",
+              "changePct": -25.563955546459198,
+              "marketCapRank": 15
+            },
+            {
+              "rank": 3,
+              "id": "binancecoin",
+              "name": "BNB",
+              "changePct": -22.43968696619992,
+              "marketCapRank": 5
+            },
+            {
+              "rank": 4,
+              "id": "solana",
+              "name": "Solana",
+              "changePct": -16.99745751664234,
+              "marketCapRank": 7
+            },
+            {
+              "rank": 5,
+              "id": "chainlink",
+              "name": "Chainlink",
+              "changePct": -16.831163626640528,
+              "marketCapRank": 17
+            }
+          ],
+          "coveredAssets": 20,
+          "rankingScope": "monitored universe",
+          "periodStart": 1794650047497,
+          "periodEnd": 1797242047497,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 20,
+          "expectedPoints": 20,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/period-losers/market_chart/range"
+        ],
+        "links": []
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 20,
+        "expectedPoints": 20,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.93,
+      "editorial": null,
+      "shareTitle": "Bitcoin was the biggest monitored loser over the last 30 days at −25.96%.",
+      "shareDescription": "Bitcoin −25.96%; Monero −25.56%; BNB −22.44%; Solana −17%; Chainlink −16.83%. Ranked by matching-period return."
+    },
+    {
+      "cardId": "card-196448fb490a12ec",
+      "period": "30d",
+      "ruleId": "solana-pool-volume-leaderboard",
+      "ruleIds": [
+        "solana-pool-volume-leaderboard"
+      ],
+      "category": "solana-ecosystem",
+      "storyType": "solana-pool-volume-leaderboard",
+      "presentation": "leaderboard",
+      "scope": "selected Solana pool sample",
+      "subject": {
+        "type": "pool",
+        "id": "selected-solana-pools",
+        "name": "Monitored Solana pools"
+      },
+      "observationTimestamp": "2026-12-14T09:54:07.497Z",
+      "eventStart": "2026-11-14T09:54:07.497Z",
+      "eventEnd": "2026-12-14T09:54:07.497Z",
+      "timestampPrecision": "day",
+      "headline": "SOL / USDC led monitored Solana pool activity over the last 30 days with $284.53M in completed candle volume.",
+      "primaryMetric": {
+        "value": 284525734.23555785,
+        "unit": "usd",
+        "label": "completed candle volume",
+        "direction": "up",
+        "formatted": "284,525,734.24 usd"
+      },
+      "description": "SOL / USDC $284.53M completed candle volume; CASH / USDC $83.76M completed candle volume; SOL / USDC 0.01% $12.86M completed candle volume; SOL / USDC $2.8M completed candle volume; FUNNY / SOL $644.5K completed candle volume. Ranked by completed pool candles, each counted once.",
+      "explanation": "SOL / USDC $284.53M completed candle volume; CASH / USDC $83.76M completed candle volume; SOL / USDC 0.01% $12.86M completed candle volume; SOL / USDC $2.8M completed candle volume; FUNNY / SOL $644.5K completed candle volume. Ranked by completed pool candles, each counted once.",
+      "supportingStatistics": {
+        "entries": [
+          {
+            "rank": 1,
+            "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+            "name": "SOL / USDC",
+            "completedCandleVolumeUsd": 284525734.23555785,
+            "candleCount": 29
+          },
+          {
+            "rank": 2,
+            "address": "E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU",
+            "name": "CASH / USDC",
+            "completedCandleVolumeUsd": 83764606.50396985,
+            "candleCount": 29
+          },
+          {
+            "rank": 3,
+            "address": "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj",
+            "name": "SOL / USDC 0.01%",
+            "completedCandleVolumeUsd": 12861041.391597671,
+            "candleCount": 29
+          },
+          {
+            "rank": 4,
+            "address": "9qbTeg5Vqx84KE2qath4QJJT3Nt3sdr7Zuz9qkdNPo9U",
+            "name": "SOL / USDC",
+            "completedCandleVolumeUsd": 2797661.6595539628,
+            "candleCount": 9
+          },
+          {
+            "rank": 5,
+            "address": "DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc",
+            "name": "FUNNY / SOL",
+            "completedCandleVolumeUsd": 644499.8753637563,
+            "candleCount": 13
+          }
+        ],
+        "rankingScope": "selected Solana pool sample",
+        "volumeMethod": "sum of completed non-overlapping OHLCV candle volume",
+        "nonOverlappingCandleVolume": true,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "leaderboard",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "solana-pool-volume-leaderboard"
+      },
+      "evidenceAndCalculation": {
+        "condition": "Solana pool volume",
+        "threshold": 1,
+        "thresholdUnit": "usd",
+        "calculation": {
+          "entries": [
+            {
+              "rank": 1,
+              "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+              "name": "SOL / USDC",
+              "completedCandleVolumeUsd": 284525734.23555785,
+              "candleCount": 29
+            },
+            {
+              "rank": 2,
+              "address": "E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU",
+              "name": "CASH / USDC",
+              "completedCandleVolumeUsd": 83764606.50396985,
+              "candleCount": 29
+            },
+            {
+              "rank": 3,
+              "address": "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj",
+              "name": "SOL / USDC 0.01%",
+              "completedCandleVolumeUsd": 12861041.391597671,
+              "candleCount": 29
+            },
+            {
+              "rank": 4,
+              "address": "9qbTeg5Vqx84KE2qath4QJJT3Nt3sdr7Zuz9qkdNPo9U",
+              "name": "SOL / USDC",
+              "completedCandleVolumeUsd": 2797661.6595539628,
+              "candleCount": 9
+            },
+            {
+              "rank": 5,
+              "address": "DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc",
+              "name": "FUNNY / SOL",
+              "completedCandleVolumeUsd": 644499.8753637563,
+              "candleCount": 13
+            }
+          ],
+          "rankingScope": "selected Solana pool sample",
+          "volumeMethod": "sum of completed non-overlapping OHLCV candle volume",
+          "nonOverlappingCandleVolume": true,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 0.7266666666666667,
+          "observedPoints": 109,
+          "expectedPoints": 150,
+          "incomplete": true,
+          "eventRatio": 0.7266666666666667,
+          "baselineRatio": 0.7266666666666667,
+          "baselineIncomplete": true
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/onchain/networks/solana/pools/E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU/ohlcv/day?limit=100",
+          "/onchain/networks/solana/pools/DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ/ohlcv/day?limit=100",
+          "/onchain/networks/solana/pools/8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj/ohlcv/day?limit=100",
+          "/onchain/networks/solana/pools/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc/ohlcv/day?limit=100",
+          "/onchain/networks/solana/pools/9qbTeg5Vqx84KE2qath4QJJT3Nt3sdr7Zuz9qkdNPo9U/ohlcv/day?limit=100"
+        ],
+        "links": []
+      },
+      "coverage": {
+        "ratio": 0.7266666666666667,
+        "observedPoints": 109,
+        "expectedPoints": 150,
+        "incomplete": true,
+        "eventRatio": 0.7266666666666667,
+        "baselineRatio": 0.7266666666666667,
+        "baselineIncomplete": true
+      },
+      "importanceScore": 0.9125000000000001,
+      "editorial": null,
+      "shareTitle": "SOL / USDC led monitored Solana pool activity over the last 30 days with $284.53M in completed candle volume.",
+      "shareDescription": "SOL / USDC $284.53M completed candle volume; CASH / USDC $83.76M completed candle volume; SOL / USDC 0.01% $12.86M completed candle volume; SOL / USDC $2.8M completed candle volume; FUNNY / SOL $644.5K completed candle volume. Ranked by completed pool candles, each counted once."
+    },
+    {
+      "cardId": "card-87224a230f4d04c2",
+      "period": "30d",
+      "ruleId": "solana-pool-activity-change",
+      "ruleIds": [
+        "solana-pool-activity-change"
+      ],
+      "category": "solana-ecosystem",
+      "storyType": "solana-pool-activity-change",
+      "presentation": "leaderboard",
+      "scope": "selected Solana pool sample",
+      "subject": {
+        "type": "pool",
+        "id": "selected-solana-pools-change",
+        "name": "Monitored Solana pools"
+      },
+      "observationTimestamp": "2026-12-14T09:54:07.497Z",
+      "eventStart": "2026-11-14T09:54:07.497Z",
+      "eventEnd": "2026-12-14T09:54:07.497Z",
+      "timestampPrecision": "day",
+      "headline": "SOL / USDC pool activity fell 37% versus the preceding period.",
+      "primaryMetric": {
+        "value": -37.0325876404006,
+        "unit": "percent",
+        "label": "change in completed candle volume",
+        "direction": "down",
+        "formatted": "37.03%"
+      },
+      "description": "SOL / USDC -37.03% versus the preceding period; SOL / USDC 0.01% -17.22% versus the preceding period; CASH / USDC -13.89% versus the preceding period. Ranked by completed pool candle volume, with each candle counted once.",
+      "explanation": "SOL / USDC -37.03% versus the preceding period; SOL / USDC 0.01% -17.22% versus the preceding period; CASH / USDC -13.89% versus the preceding period. Ranked by completed pool candle volume, with each candle counted once.",
+      "supportingStatistics": {
+        "entries": [
+          {
+            "rank": 1,
+            "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+            "name": "SOL / USDC",
+            "currentVolumeUsd": 284525734.23555785,
+            "precedingVolumeUsd": 451861881.52478814,
+            "changePct": -37.0325876404006
+          },
+          {
+            "rank": 2,
+            "address": "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj",
+            "name": "SOL / USDC 0.01%",
+            "currentVolumeUsd": 12861041.391597671,
+            "precedingVolumeUsd": 15536632.93174329,
+            "changePct": -17.221180109617247
+          },
+          {
+            "rank": 3,
+            "address": "E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU",
+            "name": "CASH / USDC",
+            "currentVolumeUsd": 83764606.50396985,
+            "precedingVolumeUsd": 97273996.51723799,
+            "changePct": -13.88797674296659
+          }
+        ],
+        "comparison": "matching preceding period",
+        "rankingScope": "selected Solana pool sample",
+        "volumeMethod": "sum of completed non-overlapping OHLCV candle volume",
+        "nonOverlappingCandleVolume": true,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "leaderboard",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "solana-pool-activity-change"
+      },
+      "evidenceAndCalculation": {
+        "condition": "Solana pool activity change",
+        "threshold": 10,
+        "thresholdUnit": "percent",
+        "calculation": {
+          "entries": [
+            {
+              "rank": 1,
+              "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+              "name": "SOL / USDC",
+              "currentVolumeUsd": 284525734.23555785,
+              "precedingVolumeUsd": 451861881.52478814,
+              "changePct": -37.0325876404006
+            },
+            {
+              "rank": 2,
+              "address": "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj",
+              "name": "SOL / USDC 0.01%",
+              "currentVolumeUsd": 12861041.391597671,
+              "precedingVolumeUsd": 15536632.93174329,
+              "changePct": -17.221180109617247
+            },
+            {
+              "rank": 3,
+              "address": "E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU",
+              "name": "CASH / USDC",
+              "currentVolumeUsd": 83764606.50396985,
+              "precedingVolumeUsd": 97273996.51723799,
+              "changePct": -13.88797674296659
+            }
+          ],
+          "comparison": "matching preceding period",
+          "rankingScope": "selected Solana pool sample",
+          "volumeMethod": "sum of completed non-overlapping OHLCV candle volume",
+          "nonOverlappingCandleVolume": true,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 0.1,
+          "observedPoints": 6,
+          "expectedPoints": 60,
+          "incomplete": true,
+          "eventRatio": 0.1,
+          "baselineRatio": 0.1,
+          "baselineIncomplete": true
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/onchain/networks/solana/pools/E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU/ohlcv/day?limit=100",
+          "/onchain/networks/solana/pools/DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ/ohlcv/day?limit=100",
+          "/onchain/networks/solana/pools/8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj/ohlcv/day?limit=100",
+          "/onchain/networks/solana/pools/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc/ohlcv/day?limit=100",
+          "/onchain/networks/solana/pools/9qbTeg5Vqx84KE2qath4QJJT3Nt3sdr7Zuz9qkdNPo9U/ohlcv/day?limit=100"
+        ],
+        "links": []
+      },
+      "coverage": {
+        "ratio": 0.1,
+        "observedPoints": 6,
+        "expectedPoints": 60,
+        "incomplete": true,
+        "eventRatio": 0.1,
+        "baselineRatio": 0.1,
+        "baselineIncomplete": true
+      },
+      "importanceScore": 0.9125000000000001,
+      "editorial": null,
+      "shareTitle": "SOL / USDC pool activity fell 37% versus the preceding period.",
+      "shareDescription": "SOL / USDC -37.03% versus the preceding period; SOL / USDC 0.01% -17.22% versus the preceding period; CASH / USDC -13.89% versus the preceding period. Ranked by completed pool candle volume, with each candle counted once."
+    },
+    {
+      "cardId": "card-556fe963d6489a59",
+      "period": "30d",
+      "ruleId": "volume-dominance",
+      "ruleIds": [
+        "volume-dominance"
+      ],
+      "category": "trading-activity",
+      "storyType": "volume-dominance",
+      "presentation": "leaderboard",
+      "scope": "monitored universe",
+      "subject": {
+        "type": "group",
+        "id": "consistent-volume-leaders",
+        "name": "Consistent volume leaders"
+      },
+      "observationTimestamp": "2026-12-14T09:54:07.497Z",
+      "eventStart": "2026-11-14T09:54:07.497Z",
+      "eventEnd": "2026-12-14T09:54:07.497Z",
+      "timestampPrecision": "day",
+      "headline": "Bitcoin, Ethereum, and Solana led reported volume throughout the period.",
+      "primaryMetric": {
+        "value": 30,
+        "unit": "observations",
+        "label": "top-three appearances",
+        "direction": "up",
+        "formatted": "30 observations"
+      },
+      "description": "Bitcoin top-three volume leader in 30 of 30 observations; Ethereum top-three volume leader in 30 of 30 observations; Solana top-three volume leader in 30 of 30 observations. Ranked by reported volume rank.",
+      "explanation": "Bitcoin top-three volume leader in 30 of 30 observations; Ethereum top-three volume leader in 30 of 30 observations; Solana top-three volume leader in 30 of 30 observations. Ranked by reported volume rank.",
+      "supportingStatistics": {
+        "entries": [
+          {
+            "rank": 1,
+            "id": "bitcoin",
+            "name": "Bitcoin",
+            "topThreeObservations": 30,
+            "observations": 30
+          },
+          {
+            "rank": 2,
+            "id": "ethereum",
+            "name": "Ethereum",
+            "topThreeObservations": 30,
+            "observations": 30
+          },
+          {
+            "rank": 3,
+            "id": "solana",
+            "name": "Solana",
+            "topThreeObservations": 30,
+            "observations": 30
+          }
+        ],
+        "rankingScope": "monitored universe",
+        "volumeMethod": "reported volume rank per observation",
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "leaderboard",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "volume-dominance"
+      },
+      "evidenceAndCalculation": {
+        "condition": "consistent activity leaders",
+        "threshold": 30,
+        "thresholdUnit": "observations",
+        "calculation": {
+          "entries": [
+            {
+              "rank": 1,
+              "id": "bitcoin",
+              "name": "Bitcoin",
+              "topThreeObservations": 30,
+              "observations": 30
+            },
+            {
+              "rank": 2,
+              "id": "ethereum",
+              "name": "Ethereum",
+              "topThreeObservations": 30,
+              "observations": 30
+            },
+            {
+              "rank": 3,
+              "id": "solana",
+              "name": "Solana",
+              "topThreeObservations": 30,
+              "observations": 30
+            }
+          ],
+          "rankingScope": "monitored universe",
+          "volumeMethod": "reported volume rank per observation",
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 30,
+          "expectedPoints": 30,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/consistent-volume-leaders/market_chart/range"
+        ],
+        "links": []
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 30,
+        "expectedPoints": 30,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9000000000000001,
+      "editorial": null,
+      "shareTitle": "Bitcoin, Ethereum, and Solana led reported volume throughout the period.",
+      "shareDescription": "Bitcoin top-three volume leader in 30 of 30 observations; Ethereum top-three volume leader in 30 of 30 observations; Solana top-three volume leader in 30 of 30 observations. Ranked by reported volume rank."
+    },
+    {
+      "cardId": "card-8a7acb30a087688c",
+      "period": "30d",
+      "ruleId": "volume-leaderboard",
+      "ruleIds": [
+        "volume-leaderboard"
+      ],
+      "category": "trading-activity",
+      "storyType": "volume-leaderboard",
+      "presentation": "leaderboard",
+      "scope": "monitored universe",
+      "subject": {
+        "type": "group",
+        "id": "volume-leaders",
+        "name": "Monitored volume leaders"
+      },
+      "observationTimestamp": "2026-12-14T09:54:07.497Z",
+      "eventStart": "2026-11-14T09:54:07.497Z",
+      "eventEnd": "2026-12-14T09:54:07.497Z",
+      "timestampPrecision": "day",
+      "headline": "Bitcoin led average reported volume over the last 30 days at $39.22B.",
+      "primaryMetric": {
+        "value": 39218673137.61156,
+        "unit": "usd",
+        "label": "average reported volume",
+        "direction": "up",
+        "formatted": "39,218,673,137.61 usd"
+      },
+      "description": "Bitcoin $39.22B average reported volume; Ethereum $13.39B average reported volume; Solana $3.3B average reported volume; XRP $1.8B average reported volume; Hyperliquid $1.04B average reported volume. Ranked by average reported volume, not cumulative turnover.",
+      "explanation": "Bitcoin $39.22B average reported volume; Ethereum $13.39B average reported volume; Solana $3.3B average reported volume; XRP $1.8B average reported volume; Hyperliquid $1.04B average reported volume. Ranked by average reported volume, not cumulative turnover.",
+      "supportingStatistics": {
+        "entries": [
+          {
+            "rank": 1,
+            "id": "bitcoin",
+            "name": "Bitcoin",
+            "averageReportedVolumeUsd": 39218673137.61156,
+            "observations": 30,
+            "priceChangePct": -25.963098475970938
+          },
+          {
+            "rank": 2,
+            "id": "ethereum",
+            "name": "Ethereum",
+            "averageReportedVolumeUsd": 13393592751.721968,
+            "observations": 30,
+            "priceChangePct": -15.621298193275775
+          },
+          {
+            "rank": 3,
+            "id": "solana",
+            "name": "Solana",
+            "averageReportedVolumeUsd": 3301837173.245562,
+            "observations": 30,
+            "priceChangePct": -16.99745751664234
+          },
+          {
+            "rank": 4,
+            "id": "ripple",
+            "name": "XRP",
+            "averageReportedVolumeUsd": 1802826364.5130043,
+            "observations": 30,
+            "priceChangePct": -13.410345753062778
+          },
+          {
+            "rank": 5,
+            "id": "hyperliquid",
+            "name": "Hyperliquid",
+            "averageReportedVolumeUsd": 1040525578.3690321,
+            "observations": 30,
+            "priceChangePct": -1.7493597199048134
+          }
+        ],
+        "rankingScope": "monitored universe",
+        "volumeMethod": "average reported daily volume",
+        "nonOverlappingCumulativeVolume": false,
+        "baselineLeakageSafe": true
+      },
+      "chartSeries": [],
+      "visualization": {
+        "type": "leaderboard",
+        "pointCount": 0,
+        "timestamped": true,
+        "storyType": "volume-leaderboard"
+      },
+      "evidenceAndCalculation": {
+        "condition": "reported-volume leaderboard",
+        "threshold": 1,
+        "thresholdUnit": "usd",
+        "calculation": {
+          "entries": [
+            {
+              "rank": 1,
+              "id": "bitcoin",
+              "name": "Bitcoin",
+              "averageReportedVolumeUsd": 39218673137.61156,
+              "observations": 30,
+              "priceChangePct": -25.963098475970938
+            },
+            {
+              "rank": 2,
+              "id": "ethereum",
+              "name": "Ethereum",
+              "averageReportedVolumeUsd": 13393592751.721968,
+              "observations": 30,
+              "priceChangePct": -15.621298193275775
+            },
+            {
+              "rank": 3,
+              "id": "solana",
+              "name": "Solana",
+              "averageReportedVolumeUsd": 3301837173.245562,
+              "observations": 30,
+              "priceChangePct": -16.99745751664234
+            },
+            {
+              "rank": 4,
+              "id": "ripple",
+              "name": "XRP",
+              "averageReportedVolumeUsd": 1802826364.5130043,
+              "observations": 30,
+              "priceChangePct": -13.410345753062778
+            },
+            {
+              "rank": 5,
+              "id": "hyperliquid",
+              "name": "Hyperliquid",
+              "averageReportedVolumeUsd": 1040525578.3690321,
+              "observations": 30,
+              "priceChangePct": -1.7493597199048134
+            }
+          ],
+          "rankingScope": "monitored universe",
+          "volumeMethod": "average reported daily volume",
+          "nonOverlappingCumulativeVolume": false,
+          "baselineLeakageSafe": true
+        },
+        "baselineLeakageSafe": true,
+        "coverage": {
+          "ratio": 1,
+          "observedPoints": 600,
+          "expectedPoints": 600,
+          "incomplete": false,
+          "eventRatio": 1,
+          "baselineRatio": 1,
+          "baselineIncomplete": false
+        }
+      },
+      "source": {
+        "provider": "CoinGecko",
+        "endpoints": [
+          "/coins/volume-leaders/market_chart/range"
+        ],
+        "links": []
+      },
+      "coverage": {
+        "ratio": 1,
+        "observedPoints": 600,
+        "expectedPoints": 600,
+        "incomplete": false,
+        "eventRatio": 1,
+        "baselineRatio": 1,
+        "baselineIncomplete": false
+      },
+      "importanceScore": 0.9000000000000001,
+      "editorial": null,
+      "shareTitle": "Bitcoin led average reported volume over the last 30 days at $39.22B.",
+      "shareDescription": "Bitcoin $39.22B average reported volume; Ethereum $13.39B average reported volume; Solana $3.3B average reported volume; XRP $1.8B average reported volume; Hyperliquid $1.04B average reported volume. Ranked by average reported volume, not cumulative turnover."
+    }
+  ],
+  "coverage": {
+    "discoveryUniverseCount": 100,
+    "detailedShortlistCount": 20,
+    "coinHistorySuccessCount": 20,
+    "selectedSolanaPoolCount": 5,
+    "poolHistorySuccessCount": 5,
+    "currentDiscoveryIsNotHistorical": true,
+    "historicalCategoryMembershipAvailable": false,
+    "historicalNetworkWideSolanaActivityAvailable": false,
+    "collectionErrors": []
+  },
+  "detection": {
+    "candidateCount": 279,
+    "mergedCandidateCount": 24,
+    "selectedCandidateCount": 18,
+    "enabledRuleCount": 34,
+    "enabledEditorialCriterionCount": 33,
+    "disabledRules": [
+      {
+        "id": "sector-outperforms",
+        "reason": "Disabled: historical category membership is unavailable. Current constituents cannot be backdated safely."
+      },
+      {
+        "id": "sector-underperforms",
+        "reason": "Disabled: historical category membership is unavailable. Current constituents cannot be backdated safely."
+      },
+      {
+        "id": "sector-leadership-change",
+        "reason": "Disabled: historical category membership is unavailable. Current constituents cannot be backdated safely."
+      },
+      {
+        "id": "sector-broad-rally",
+        "reason": "Disabled: historical category membership is unavailable. Current constituents cannot be backdated safely."
+      },
+      {
+        "id": "sector-divergence",
+        "reason": "Disabled: historical category membership is unavailable. Current constituents cannot be backdated safely."
+      },
+      {
+        "id": "new-solana-pool-activity",
+        "reason": "Disabled: the new-pools endpoint is a current 48-hour snapshot and current liquidity cannot prove historical activity."
+      }
+    ],
+    "rejectedCards": []
+  },
+  "editorial": {
+    "registryVersion": "1.0",
+    "criteria": [
+      {
+        "number": 1,
+        "id": "market-cap-change",
+        "label": "Total market capitalization change",
+        "enabled": true,
+        "requiredData": "global market-cap history",
+        "methodology": "Compare the first and last completed global market-cap observations in the selected window.",
+        "minimumCoverage": "A complete global series covering both window boundaries.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "market overview",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Suppress when either boundary is missing or coverage is materially incomplete."
+      },
+      {
+        "number": 2,
+        "id": "largest-monitored-gain",
+        "label": "Largest monitored-market gain",
+        "enabled": true,
+        "requiredData": "price and market-cap history for the monitored universe",
+        "methodology": "Rank matching-period returns across covered monitored assets; this is not a global-market ranking.",
+        "minimumCoverage": "At least five assets with matching start and end observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Scope the headline to monitored assets and suppress when coverage is too thin."
+      },
+      {
+        "number": 3,
+        "id": "largest-monitored-decline",
+        "label": "Largest monitored-market decline",
+        "enabled": true,
+        "requiredData": "price and market-cap history for the monitored universe",
+        "methodology": "Rank matching-period returns across covered monitored assets; this is not a global-market ranking.",
+        "minimumCoverage": "At least five assets with matching start and end observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Scope the headline to monitored assets and suppress when coverage is too thin."
+      },
+      {
+        "number": 4,
+        "id": "market-breadth",
+        "label": "Proportion of monitored cryptocurrencies gaining versus declining",
+        "enabled": true,
+        "requiredData": "price history for the monitored universe",
+        "methodology": "Compare matching-period returns and count positive, negative and flat assets.",
+        "minimumCoverage": "At least five assets with matching observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "market overview",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Suppress when fewer than five assets are covered."
+      },
+      {
+        "number": 5,
+        "id": "bitcoin-dominance-change",
+        "label": "Bitcoin's market-dominance change",
+        "enabled": false,
+        "requiredData": "historical global Bitcoin dominance series",
+        "methodology": "Not calculated because the collector does not request a timestamped dominance history.",
+        "minimumCoverage": "A historical dominance endpoint or equivalent timestamped series.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Never infer dominance from a small monitored sample."
+      },
+      {
+        "number": 6,
+        "id": "market-recovery-reversal",
+        "label": "Significant market gains erased or losses recovered",
+        "enabled": true,
+        "requiredData": "global market-cap history",
+        "methodology": "Detect a dated decline/recovery or rally/reversal using only observations at or before the event.",
+        "minimumCoverage": "At least three ordered global observations inside the selected window.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "significant event",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Suppress when the anchor, pivot or confirmation observation is missing."
+      },
+      {
+        "number": 7,
+        "id": "cumulative-trading-volume",
+        "label": "Highest cumulative trading volume",
+        "enabled": false,
+        "requiredData": "non-overlapping volume intervals",
+        "methodology": "CoinGecko coin history exposes reported 24-hour volume observations; summing overlapping observations would double count.",
+        "minimumCoverage": "Verified non-overlapping coin volume intervals.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not publish cumulative totals from rolling 24-hour observations."
+      },
+      {
+        "number": 8,
+        "id": "average-daily-volume",
+        "label": "Highest average daily trading volume",
+        "enabled": true,
+        "requiredData": "daily reported volume observations",
+        "methodology": "Average the reported daily volume observations for each covered monitored asset; label it as reported volume, not turnover.",
+        "minimumCoverage": "At least two daily observations for a meaningful period comparison.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Suppress assets with insufficient daily coverage."
+      },
+      {
+        "number": 9,
+        "id": "volume-increase",
+        "label": "Largest increases in trading volume",
+        "enabled": true,
+        "requiredData": "current and preceding reported volume observations",
+        "methodology": "Compare average reported volume in the selected window with the matching preceding window.",
+        "minimumCoverage": "Matching current and preceding observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not call the change buying or selling pressure."
+      },
+      {
+        "number": 10,
+        "id": "volume-decrease",
+        "label": "Largest decreases in trading volume",
+        "enabled": true,
+        "requiredData": "current and preceding reported volume observations",
+        "methodology": "Compare average reported volume in the selected window with the matching preceding window.",
+        "minimumCoverage": "Matching current and preceding observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not call the change buying or selling pressure."
+      },
+      {
+        "number": 11,
+        "id": "volume-dominance",
+        "label": "Assets consistently dominating trading activity",
+        "enabled": true,
+        "requiredData": "daily reported volume observations",
+        "methodology": "Count how often each asset appears among the top monitored-volume assets.",
+        "minimumCoverage": "At least three comparable observation dates.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Scope ranks to the monitored universe and suppress ties without enough observations."
+      },
+      {
+        "number": 12,
+        "id": "volume-to-market-cap",
+        "label": "Unusually high trading volume relative to market capitalization",
+        "enabled": true,
+        "requiredData": "aligned volume and market-cap histories",
+        "methodology": "Compare reported volume divided by market capitalization across the monitored universe.",
+        "minimumCoverage": "Aligned observations for volume and market cap.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Describe the ratio, not liquidity quality or investor intent."
+      },
+      {
+        "number": 13,
+        "id": "record-volume",
+        "label": "Record trading volume within a meaningful observed window",
+        "enabled": true,
+        "requiredData": "reported volume history and preceding lookback",
+        "methodology": "Compare the selected-period maximum reported volume with the prior available lookback maximum.",
+        "minimumCoverage": "At least 14 prior observations or a clearly labeled shorter history.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "significant event",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Suppress when the lookback is too short or the observation is only a current snapshot."
+      },
+      {
+        "number": 14,
+        "id": "cumulative-price-gainers",
+        "label": "Biggest cumulative price gainers",
+        "enabled": true,
+        "requiredData": "price history for the monitored universe",
+        "methodology": "Rank matching-period returns across covered monitored assets.",
+        "minimumCoverage": "At least five assets with matching start and end observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Scope the ranking to monitored assets."
+      },
+      {
+        "number": 15,
+        "id": "cumulative-price-losers",
+        "label": "Biggest cumulative price losers",
+        "enabled": true,
+        "requiredData": "price history for the monitored universe",
+        "methodology": "Rank matching-period returns across covered monitored assets.",
+        "minimumCoverage": "At least five assets with matching start and end observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Scope the ranking to monitored assets."
+      },
+      {
+        "number": 16,
+        "id": "market-cap-rank-improvement",
+        "label": "Biggest improvements in market-cap rankings",
+        "enabled": true,
+        "requiredData": "aligned market-cap histories for the monitored universe",
+        "methodology": "Rank assets by historical market cap at the start and end of the same window, then compare rank movement.",
+        "minimumCoverage": "At least five assets with both ranks.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Label ranks as monitored-universe ranks, never global ranks."
+      },
+      {
+        "number": 17,
+        "id": "market-cap-rank-decline",
+        "label": "Biggest declines in market-cap rankings",
+        "enabled": true,
+        "requiredData": "aligned market-cap histories for the monitored universe",
+        "methodology": "Rank assets by historical market cap at the start and end of the same window, then compare rank movement.",
+        "minimumCoverage": "At least five assets with both ranks.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Label ranks as monitored-universe ranks, never global ranks."
+      },
+      {
+        "number": 18,
+        "id": "outperform-bitcoin",
+        "label": "Cryptocurrencies outperforming Bitcoin",
+        "enabled": true,
+        "requiredData": "aligned price history for Bitcoin and monitored assets",
+        "methodology": "Subtract Bitcoin’s matching-period return from each asset’s return.",
+        "minimumCoverage": "Bitcoin and at least three comparable assets.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Suppress when intervals do not align."
+      },
+      {
+        "number": 19,
+        "id": "outperform-market",
+        "label": "Cryptocurrencies outperforming the broader market",
+        "enabled": true,
+        "requiredData": "aligned price and global market-cap history",
+        "methodology": "Compare each asset’s matching-period return with the global market-cap return.",
+        "minimumCoverage": "Global and asset observations at both boundaries.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not infer why the asset outperformed."
+      },
+      {
+        "number": 20,
+        "id": "lesser-known-outperformance",
+        "label": "Lesser-known cryptocurrencies outperforming major assets",
+        "enabled": true,
+        "requiredData": "monitored market-cap scope plus aligned price history",
+        "methodology": "Select assets outside the monitored top five that outperform Bitcoin and the global market over the same interval.",
+        "minimumCoverage": "A clearly scoped monitored rank and matching returns.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not call an asset undiscovered or an opportunity."
+      },
+      {
+        "number": 21,
+        "id": "rank-resilience",
+        "label": "Assets retaining strong rankings despite price declines",
+        "enabled": true,
+        "requiredData": "market-cap rank, price and volume history",
+        "methodology": "Find assets with a top monitored-universe rank and a material price decline during the same period.",
+        "minimumCoverage": "At least five ranked assets and aligned price history.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Use monitored ranking scope and do not imply market-cap inflows."
+      },
+      {
+        "number": 22,
+        "id": "winning-streak",
+        "label": "Longest consecutive winning streaks",
+        "enabled": true,
+        "requiredData": "ordered price history",
+        "methodology": "Find the longest sequence of positive adjacent observations within the selected window.",
+        "minimumCoverage": "At least three consecutive comparable observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "developing trend",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Use hours or days explicitly based on the data granularity."
+      },
+      {
+        "number": 23,
+        "id": "losing-streak",
+        "label": "Longest consecutive losing streaks",
+        "enabled": true,
+        "requiredData": "ordered price history",
+        "methodology": "Find the longest sequence of negative adjacent observations within the selected window.",
+        "minimumCoverage": "At least three consecutive comparable observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "developing trend",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Use hours or days explicitly based on the data granularity."
+      },
+      {
+        "number": 24,
+        "id": "recovery-from-low",
+        "label": "Biggest recoveries from recent lows",
+        "enabled": true,
+        "requiredData": "ordered price history",
+        "methodology": "Measure the rise from the lowest observed point to the latest point after a material decline.",
+        "minimumCoverage": "At least three ordered observations and a material decline.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "developing trend",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not describe a recovery as a forecast."
+      },
+      {
+        "number": 25,
+        "id": "decline-from-high",
+        "label": "Biggest declines from recent highs",
+        "enabled": true,
+        "requiredData": "ordered price history",
+        "methodology": "Measure the fall from the highest observed point to the latest point after a material rally.",
+        "minimumCoverage": "At least three ordered observations and a material rally.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "developing trend",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not imply the high or low was a global record."
+      },
+      {
+        "number": 26,
+        "id": "new-period-high",
+        "label": "New weekly or monthly price highs",
+        "enabled": true,
+        "requiredData": "ordered price history covering the relevant period",
+        "methodology": "Compare each observation with all earlier observations in the selected window and retain a new high with enough prior context.",
+        "minimumCoverage": "At least four ordered observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "significant event",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Use period high rather than all-time language."
+      },
+      {
+        "number": 27,
+        "id": "new-period-low",
+        "label": "New weekly or monthly price lows",
+        "enabled": true,
+        "requiredData": "ordered price history covering the relevant period",
+        "methodology": "Compare each observation with all earlier observations in the selected window and retain a new low with enough prior context.",
+        "minimumCoverage": "At least four ordered observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "significant event",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Use period low rather than all-time language."
+      },
+      {
+        "number": 28,
+        "id": "asset-up-market-down",
+        "label": "Assets gaining while the broader market falls",
+        "enabled": true,
+        "requiredData": "aligned asset and global market-cap history",
+        "methodology": "Find positive asset returns during a negative global market-cap interval.",
+        "minimumCoverage": "Aligned asset and market observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not infer a cause."
+      },
+      {
+        "number": 29,
+        "id": "asset-down-market-up",
+        "label": "Assets falling while the broader market gains",
+        "enabled": true,
+        "requiredData": "aligned asset and global market-cap history",
+        "methodology": "Find negative asset returns during a positive global market-cap interval.",
+        "minimumCoverage": "Aligned asset and market observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not infer a cause."
+      },
+      {
+        "number": 30,
+        "id": "range-without-change",
+        "label": "Assets ending relatively unchanged despite substantial swings",
+        "enabled": true,
+        "requiredData": "ordered price history",
+        "methodology": "Find a small start-to-end change alongside a materially larger high-to-low range.",
+        "minimumCoverage": "At least four ordered observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Show the range and end-to-end change together."
+      },
+      {
+        "number": 31,
+        "id": "rally-retention",
+        "label": "Assets retaining most of their gains after a rally",
+        "enabled": true,
+        "requiredData": "ordered price history",
+        "methodology": "Compare the rally from the period start to its peak with the gain retained at the period end.",
+        "minimumCoverage": "At least three ordered observations and a material rally.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "developing trend",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Keep the comparison retrospective."
+      },
+      {
+        "number": 32,
+        "id": "rally-reversal",
+        "label": "Assets completely or substantially reversing an earlier rally",
+        "enabled": true,
+        "requiredData": "ordered price history",
+        "methodology": "Measure the share of an earlier gain surrendered by the period end.",
+        "minimumCoverage": "At least three ordered observations and a material rally.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "significant event",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not turn a retrospective reversal into a signal."
+      },
+      {
+        "number": 33,
+        "id": "solana-token-volume",
+        "label": "Most traded monitored Solana tokens",
+        "enabled": true,
+        "requiredData": "selected Solana-token price and reported-volume histories",
+        "methodology": "Rank selected Solana ecosystem tokens by average reported volume over matching observations.",
+        "minimumCoverage": "At least two selected Solana tokens with comparable history.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "This is a monitored-token ranking, not all Solana activity."
+      },
+      {
+        "number": 34,
+        "id": "solana-pool-activity",
+        "label": "Most active monitored Solana liquidity pools",
+        "enabled": true,
+        "requiredData": "completed non-overlapping pool OHLCV candles",
+        "methodology": "Rank selected pools by the sum of completed, non-overlapping candle volume.",
+        "minimumCoverage": "At least two pools with completed candles.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "leaderboard",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "This is a selected-pool sample, not network-wide volume."
+      },
+      {
+        "number": 35,
+        "id": "solana-pool-liquidity-change",
+        "label": "Biggest changes in monitored pool liquidity",
+        "enabled": false,
+        "requiredData": "historical pool reserve or liquidity series",
+        "methodology": "The collector has current pool reserve metadata but no historical reserve series.",
+        "minimumCoverage": "Timestamped historical reserve or liquidity observations.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not compare current reserve values as if they were historical changes."
+      },
+      {
+        "number": 36,
+        "id": "solana-pool-activity-change",
+        "label": "Biggest changes in monitored pool trading activity",
+        "enabled": true,
+        "requiredData": "completed non-overlapping pool OHLCV candles",
+        "methodology": "Compare completed candle volume in the selected and matching preceding period.",
+        "minimumCoverage": "At least two pools with both periods covered.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "comparison",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Label the pool sample and preserve candle boundaries."
+      },
+      {
+        "number": 37,
+        "id": "new-solana-pool-activity",
+        "label": "Newly emerging pools attracting significant activity",
+        "enabled": false,
+        "requiredData": "historical pool creation, liquidity and activity snapshots",
+        "methodology": "The available new-pools response is a current snapshot and cannot establish historical emergence.",
+        "minimumCoverage": "Timestamped historical pool creation and activity data.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "significant event",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not backdate current new-pool discovery."
+      },
+      {
+        "number": 38,
+        "id": "exchange-listings-delistings",
+        "label": "Significant exchange listings and delistings",
+        "enabled": false,
+        "requiredData": "timestamped exchange event feed",
+        "methodology": "No timestamped listing or delisting history is collected by the current credentials and collector.",
+        "minimumCoverage": "An authenticated historical exchange event source.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "fundamental",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Current tickers or exchange lists are not historical events."
+      },
+      {
+        "number": 39,
+        "id": "supply-changes",
+        "label": "Significant circulating-supply changes",
+        "enabled": false,
+        "requiredData": "timestamped circulating-supply history",
+        "methodology": "No circulating-supply chart is collected in the current dataset.",
+        "minimumCoverage": "Historical circulating-supply observations for the relevant asset.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "fundamental",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not infer supply changes from price or market cap."
+      },
+      {
+        "number": 40,
+        "id": "verified-project-developments",
+        "label": "Verified project developments",
+        "enabled": false,
+        "requiredData": "timestamped official announcements with original sources",
+        "methodology": "The current API collection does not include a reliable historical announcement feed.",
+        "minimumCoverage": "Timestamped official project or protocol sources.",
+        "editorialRelevance": "Use only when the result gives a busy reader a scoped, factual comparison or dated development.",
+        "supportedPeriods": [
+          "24h",
+          "3d",
+          "7d",
+          "30d"
+        ],
+        "presentation": "fundamental",
+        "requiredContext": "Matching timestamps, explicit ranking scope and a comparison with the selected or preceding period where relevant.",
+        "limitations": "Do not use current descriptions or status updates as historical news."
+      }
+    ],
+    "enabledCriteria": [
+      "market-cap-change",
+      "largest-monitored-gain",
+      "largest-monitored-decline",
+      "market-breadth",
+      "market-recovery-reversal",
+      "average-daily-volume",
+      "volume-increase",
+      "volume-decrease",
+      "volume-dominance",
+      "volume-to-market-cap",
+      "record-volume",
+      "cumulative-price-gainers",
+      "cumulative-price-losers",
+      "market-cap-rank-improvement",
+      "market-cap-rank-decline",
+      "outperform-bitcoin",
+      "outperform-market",
+      "lesser-known-outperformance",
+      "rank-resilience",
+      "winning-streak",
+      "losing-streak",
+      "recovery-from-low",
+      "decline-from-high",
+      "new-period-high",
+      "new-period-low",
+      "asset-up-market-down",
+      "asset-down-market-up",
+      "range-without-change",
+      "rally-retention",
+      "rally-reversal",
+      "solana-token-volume",
+      "solana-pool-activity",
+      "solana-pool-activity-change"
+    ],
+    "disabledCriteria": [
+      {
+        "id": "bitcoin-dominance-change",
+        "number": 5,
+        "label": "Bitcoin's market-dominance change",
+        "limitations": "Never infer dominance from a small monitored sample."
+      },
+      {
+        "id": "cumulative-trading-volume",
+        "number": 7,
+        "label": "Highest cumulative trading volume",
+        "limitations": "Do not publish cumulative totals from rolling 24-hour observations."
+      },
+      {
+        "id": "solana-pool-liquidity-change",
+        "number": 35,
+        "label": "Biggest changes in monitored pool liquidity",
+        "limitations": "Do not compare current reserve values as if they were historical changes."
+      },
+      {
+        "id": "new-solana-pool-activity",
+        "number": 37,
+        "label": "Newly emerging pools attracting significant activity",
+        "limitations": "Do not backdate current new-pool discovery."
+      },
+      {
+        "id": "exchange-listings-delistings",
+        "number": 38,
+        "label": "Significant exchange listings and delistings",
+        "limitations": "Current tickers or exchange lists are not historical events."
+      },
+      {
+        "id": "supply-changes",
+        "number": 39,
+        "label": "Significant circulating-supply changes",
+        "limitations": "Do not infer supply changes from price or market cap."
+      },
+      {
+        "id": "verified-project-developments",
+        "number": 40,
+        "label": "Verified project developments",
+        "limitations": "Do not use current descriptions or status updates as historical news."
+      }
+    ],
+    "selectedStoryTypes": [
+      "losing-streak",
+      "volume-record",
+      "major-recovery",
+      "global-recovery",
+      "major-surrenders-gains",
+      "winning-streak",
+      "recovery-from-low-story",
+      "period-low-story",
+      "rank-resilience",
+      "btc-relative-performance",
+      "period-overview",
+      "period-performance-gainers",
+      "period-performance-losers",
+      "solana-pool-volume-leaderboard",
+      "solana-pool-activity-change",
+      "volume-dominance",
+      "volume-leaderboard"
+    ]
+  },
+  "source": {
+    "provider": "CoinGecko",
+    "currency": "usd",
+    "endpoints": [
+      "/coins/litecoin/market_chart/range",
+      "/coins/usds/market_chart/range",
+      "/coins/bitcoin/market_chart/range",
+      "/coins/ethereum/market_chart/range",
+      "/global/market_cap_chart",
+      "/coins/monero/market_chart/range",
+      "/coins/near/market_chart/range",
+      "/coins/period-gainers/market_chart/range",
+      "/coins/period-losers/market_chart/range",
+      "/onchain/networks/solana/pools/E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU/ohlcv/day?limit=100",
+      "/onchain/networks/solana/pools/DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ/ohlcv/day?limit=100",
+      "/onchain/networks/solana/pools/8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj/ohlcv/day?limit=100",
+      "/onchain/networks/solana/pools/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc/ohlcv/day?limit=100",
+      "/onchain/networks/solana/pools/9qbTeg5Vqx84KE2qath4QJJT3Nt3sdr7Zuz9qkdNPo9U/ohlcv/day?limit=100",
+      "/coins/consistent-volume-leaders/market_chart/range",
+      "/coins/volume-leaders/market_chart/range"
+    ],
+    "currentDiscoveryIsNotHistorical": true,
+    "selectedSolanaPoolsAreNotNetworkWide": true
+  },
+  "usage": {
+    "apiRequests": 5,
+    "cacheHits": 0,
+    "collectionLatencyMs": 5773,
+    "generationLatencyMs": 464
+  },
+  "correction": {
+    "revision": "pool-address-keyed-ohlcv-v1-editorial-v2",
+    "correctedFrom": "replay-30d-bfa790574c49",
+    "independentPoolHistories": [
+      "E1XDrrALLZJuzicaw7xBfQeSsFCWsZ6tY3dthWuB7GiU",
+      "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+      "8sLbNZoA1cfnvMJLPfp98ZLAnFSYCFApfJKMbiXNLwxj",
+      "DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc",
+      "9qbTeg5Vqx84KE2qath4QJJT3Nt3sdr7Zuz9qkdNPo9U"
+    ],
+    "networkRequests": 5,
+    "copyRefreshed": true,
+    "emptyInsufficientStoriesRemoved": 0
+  }
+}
