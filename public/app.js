@@ -407,8 +407,10 @@ function dayPosition(replay, card) {
   const start = new Date(replay.window.start).getTime();
   const observation = new Date(card.observationTimestamp).getTime();
   if (!Number.isFinite(start) || !Number.isFinite(observation)) return '';
-  const days = Math.max(1, Math.floor((observation - start) / (24 * 60 * 60 * 1000)) + 1);
-  return replay.period === '24h' ? `Hour ${Math.max(1, Math.floor((observation - start) / (60 * 60 * 1000)) + 1)}` : `Day ${days} of ${replay.period.replace('d', '')}`;
+  const periodCount = replay.period === '24h' ? 24 : Number(replay.period.replace('d', ''));
+  const days = Math.min(periodCount, Math.max(1, Math.floor((observation - start) / (24 * 60 * 60 * 1000)) + 1));
+  const hours = Math.min(periodCount, Math.max(1, Math.floor((observation - start) / (60 * 60 * 1000)) + 1));
+  return replay.period === '24h' ? `Hour ${hours}` : `Day ${days} of ${periodCount}`;
 }
 
 function periodPhrase(card) {
