@@ -36,6 +36,18 @@ Each story can expose supporting statistics, source links and scope labels. Repl
 
 The final production screenshots are captured from the deployed application and show the homepage, an active 60-second replay and a Solana story with evidence open.
 
+![GeckoReplay homepage with the requested headline, 7-day period selected, 60-second catch-up selected and Catch me up button visible](docs/screenshots/homepage.png)
+
+*Homepage showing the requested headline with 7 days and the 60-second catch-up selected.*
+
+![Active 60-second catch-up replay showing the historical 7-day market overview story](docs/screenshots/quick-replay.png)
+
+*Active 60-second catch-up showing a genuine historical market overview story.*
+
+![Active Solana replay story showing SOL / USDC pool activity and its supporting evidence](docs/screenshots/solana-insight.png)
+
+*Solana story showing selected-pool activity and its supporting evidence.*
+
 ## Example Market Insights
 
 The following examples come from the immutable 7-day replay `replay-7d-4c6e347c2982`, covering **December 7, 2026 09:54 UTC through December 14, 2026 09:54 UTC**.
