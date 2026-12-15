@@ -1,159 +1,143 @@
 # GeckoReplay
 
-> Life gets busy. Crypto doesn't stop.
+**Catch up on the crypto market in 60 seconds.**
 
-GeckoReplay helps busy crypto enthusiasts catch up on important market developments in about 60 seconds or five minutes. It turns validated historical CoinGecko observations and a clearly scoped Solana pool sample into a chronological, swipeable replay instead of another noisy price-alert feed.
+Life gets busy, but cryptocurrency markets never stop. GeckoReplay helps busy crypto enthusiasts catch up on the market developments they missed without spending hours reading news, checking charts or scrolling through social media.
 
-## Product overview
+Choose how long you have been away and how much time you have. GeckoReplay transforms historical CoinGecko market data into interactive, evidence-backed market stories, including meaningful developments from selected Solana liquidity pools.
 
-Choose how long you were away—24 hours, 3 days, 7 days or 30 days—and choose either:
+Live application: https://geckoreplay.vercel.app/
 
-- **60-second catch-up:** the highest-signal combination of market context, gainers, losers, trading activity and one meaningful Solana development where the data supports it.
-- **Full catch-up:** the complete selected story set in chronological order, with swipe, undo, reviewed-card collection and replay progress.
+Hackathon: CoinGecko × Solana Long Tail Hackathon
 
-The current immutable seed snapshots contain 5 stories for 24 hours, 8 for 3 days, 12 for 7 days and 18 for 30 days. The site also supports immutable card links, replay links, social metadata, copy/share actions and downloadable branded story images.
+Track: Analytics, Data & Media
 
-## The problem and solution
+## Problem and Target Audience
 
-Crypto markets keep moving while people are working, sleeping or away from their feeds. A raw chart or a stream of alerts does not explain what was interesting about the period. GeckoReplay compares observations over matching historical windows, selects distinct developments, and presents the evidence in plain language while preserving the original time context.
+GeckoReplay is for busy crypto enthusiasts who do not continuously monitor cryptocurrency markets. The product is designed for the moment when someone returns after sleeping, working or stepping away and wants context quickly.
 
-## Representative stories
+Conventional news coverage is useful for narrative and reporting, but it can be fragmented across publishers and is not organized around the exact period a reader missed. Current-price dashboards are useful for monitoring now, but they do not reconstruct what changed during a completed historical window. GeckoReplay compares matching historical observations, selects distinct market developments and presents the evidence as an interactive catch-up replay.
 
-The persisted seven-day seed replay includes examples such as:
+GeckoReplay does not claim to be the first, only or most accurate product of its kind. Its differentiation is the combination of historical comparison, deterministic development detection, evidence panels, a short catch-up mode and a fuller replay in one consumer-facing flow.
 
-- **“Crypto ended the week nearly unchanged, but most monitored coins fell.”** Six of 20 monitored assets gained; Bitcoin changed −1.40%, Ethereum +1.24% and Solana −3.13%.
-- **“Litecoin was the biggest monitored gainer over the last 7 days at +11.68%.”** The leaderboard also shows Monero, Hyperliquid, TRON and Ethereum.
-- **“NEAR Protocol was the biggest monitored loser over the last 7 days at −14.28%.”**
-- **“SOL / USDC pool activity rose 1,160% versus the preceding period.”** The supporting evidence explains that aggregate monitored pool volume fell 57.1%, from $120.17M to $51.60M across five selected pools, while one uniquely addressed SOL / USDC pool rose from $205.75K to $2.59M. This is selected pool activity, not network-wide Solana volume.
+## How GeckoReplay Works
 
-These are historical observations, not causal explanations, trading advice or claims about future performance.
+1. Choose one of the four replay periods: 24 hours, 3 days, 7 days or 30 days. The homepage defaults to 7 days.
+2. Choose a reading mode. The homepage defaults to the 60-second catch-up.
+3. Swipe, use Previous/Next, or use keyboard arrow keys to move through the cards.
 
-## Why CoinGecko matters
+The 60-second catch-up ranks the validated story set, prioritizes high-signal summaries and distinct subjects, and selects up to five stories. It is an editorial selection, not a simple truncation of the full replay and it is not strictly chronological.
 
-CoinGecko supplies the historical global market, cryptocurrency price, market-cap and reported-volume observations used by the detection engine. The API key is server-side only. The engine uses the capabilities verified during Phase 1, preserves source metadata, and does not assume that authentication grants access to every Pro endpoint.
+The full replay includes summary cards followed by dated developments in chronological order. Both modes preserve the selected period, story evidence, replay progress, undo behavior and reviewed-card collection.
 
-## Solana on-chain integration
+Each story can expose supporting statistics, source links and scope labels. Replay and card links can be copied or shared through the existing share menu. Card sharing also provides portrait and landscape downloadable story images. CoinGecko attribution remains visible on the application wherever its market data appears. Historical replays show their actual start and end dates in the replay metadata.
 
-GeckoReplay monitors a small configured set of Solana DEX pools using pool-specific contract addresses and historical OHLCV observations. Pool volume is calculated from completed, non-overlapping candles. Repeated trading-pair names remain separate when their addresses differ, and every Solana story labels the selected-sample scope instead of implying network-wide volume.
+## Application Screenshots
 
-## Architecture and data flow
+The final production screenshots are captured from the deployed application and show the homepage, an active 60-second replay and a Solana story with evidence open.
+
+## Example Market Insights
+
+The following examples come from the immutable 7-day replay `replay-7d-4c6e347c2982`, covering **December 7, 2026 09:54 UTC through December 14, 2026 09:54 UTC**.
+
+- **Market context:** The global market-cap observation changed by approximately **−0.03%**. Six of 20 monitored assets gained; Bitcoin changed **−1.40%**, Ethereum **+1.24%** and Solana **−3.13%**. This is a historical comparison from CoinGecko global and monitored-asset observations, not a causal explanation.
+- **Distinct asset movement:** Litecoin was the largest monitored gainer at **+11.68%**. The replay ranks it against the other 20 monitored assets using matching-period historical price observations from `/coins/litecoin/market_chart/range` and the other monitored-asset range requests.
+- **Solana pool divergence:** One uniquely addressed **SOL / USDC** pool rose from **$205.75K** in the preceding equivalent period to **$2.59M**, a **+1,159.75%** change. At the same time, aggregate activity across the five selected pools fell from **$120.17M** to **$51.60M**, or **−57.1%**. This is selected-pool activity based on completed, non-overlapping OHLCV candles; it is not network-wide Solana volume and the data does not establish a cause.
+
+## How CoinGecko API Is Used
+
+Replay generation uses the server-side CoinGecko client. API credentials are never sent to the browser.
+
+| Exact endpoint | Data retrieved | Transformation or calculation | Resulting functionality |
+| --- | --- | --- | --- |
+| `/global/market_cap_chart?days=1` | Recent global market-cap and volume series | Normalized into hourly global observations for 24-hour comparisons | Global market context in 24-hour replays and related detection rules |
+| `/global/market_cap_chart?days=90` | Historical global market-cap and volume series | Normalized into daily observations for 3-day, 7-day and 30-day windows | Historical market context, market returns and global comparison stories |
+| `/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1` | Current candidate universe, market caps, ranks and reported volume | Selects a current top-market-cap candidate universe and a detailed shortlist; current discovery is not backdated | Determines which assets receive detailed historical requests and supplies current scope metadata |
+| `/coins/{id}/market_chart/range?vs_currency=usd&from={from}&to={to}` | Historical price, market-cap and reported-volume series for the detailed shortlist | Aligns observations to the replay window, calculates returns, rankings, ratios, trends and volume comparisons | Asset stories, gainers/losers, market-cap comparisons, volume stories and evidence panels |
+| `/onchain/networks/solana/pools?page=1` | Current Solana pool discovery records | Normalizes pool addresses and selects up to five pools using the configured selection rules | Defines the selected Solana pool sample |
+| `/onchain/networks/solana/pools/{address}/ohlcv/day?limit=100` | Historical daily OHLCV candles for selected pools | Uses completed, non-overlapping candles and compares equivalent periods | Solana pool activity stories for 3-day, 7-day and 30-day replays |
+| `/onchain/networks/solana/pools/{address}/ohlcv/hour?limit=100` | Historical hourly OHLCV candles for up to three selected pools | Uses completed hourly candles for the 24-hour window | Solana pool activity stories when hourly coverage is available |
+
+The collector also requests `/global`, `/coins/categories`, `/coins/categories/list` and `/onchain/networks/solana/new_pools?page=1`. These are retained for current-state coverage and capability metadata; they do not establish historical category membership, historical new-pool activity or network-wide Solana activity. The connectivity verification script also checks `/ping`, `/coins/{id}/market_chart`, exact range variants, category routes and new-pool discovery. Those checks are not additional replay-generation stories.
+
+Removing CoinGecko would prevent GeckoReplay from collecting the historical market, asset and selected-pool observations needed to generate new replays. Previously generated validated snapshots can still be displayed from local JSON files, bundled seed snapshots or production Postgres storage.
+
+GeckoReplay adds value through matching-period historical comparisons, development detection, validation, ranking, source metadata and interactive presentation rather than presenting raw API responses as a feed.
+
+## How Solana Is Used
+
+The application uses CoinGecko’s onchain integrations for a selected set of Solana liquidity pools. The collector discovers candidate pools from `/onchain/networks/solana/pools`, keeps their pool addresses and names, selects up to five configured records, and requests historical daily OHLCV for the selected set plus hourly OHLCV for up to three of them.
+
+For each replay window, only completed candles inside the current period and its matching preceding period are compared. Candle volumes are summed once per non-overlapping interval. The detection engine turns pool-level volume rankings and period-over-period changes into market stories with supporting statistics, timestamps and the label **selected Solana pool sample**.
+
+This is not wallet integration, a smart-contract interface, direct blockchain transaction processing or network-wide Solana coverage. Repeated trading-pair names remain separate when their pool addresses differ. The documented SOL / USDC divergence above is therefore explicitly a selected-pool observation.
+
+## Analytical Methodology
+
+The historical collector normalizes CoinGecko responses into global series, a current discovery universe, detailed coin histories and selected-pool OHLCV. The detection engine compares observations against matching historical baselines, validates timestamp boundaries and coverage, merges overlapping candidates, applies story-family limits and ranks the remaining candidates.
+
+Cards retain their evidence, source endpoints, source links, scope and coverage metadata. The replay service rejects invalid or incomplete cards and writes validated snapshots atomically. Consumer copy avoids unsupported causal claims and does not convert current discovery or selected-pool data into historical network-wide claims.
+
+## Architecture
 
 ```text
-CoinGecko API + selected Solana pool OHLCV
-        ↓
-Shared historical collection and cache
-        ↓
-Chronological detection rules and validation
-        ↓
-Immutable replay snapshots (four non-sensitive seed snapshots)
-        ↓
-Swipeable homepage/replay UI + deterministic distribution formatters
-        ↓
-Copy/share links, SVG story images, email previews and X previews
+CoinGecko market history + selected Solana pool OHLCV
+                         ↓
+              Historical collection and cache
+                         ↓
+          Detection, validation and editorial ranking
+                         ↓
+              Validated replay JSON snapshots
+                         ↓
+              Swipeable browser application
+                         ↓
+          Share links, story images and previews
 ```
 
-Local development uses JSON files. Vercel production uses the Neon serverless Postgres adapter when `POSTGRES_URL` is configured, with the four validated seed snapshots available as a non-sensitive fallback. The adapter stores replay documents, subscriptions/tokens and delivery records in one database with unique keys for replay IDs, email hashes and delivery keys.
+Local development uses JSON files. Vercel production can use the Neon serverless Postgres adapter when `POSTGRES_URL` is configured. The four validated seed snapshots remain bundled as a read-only fallback. Production storage also holds subscription and delivery records when configured.
 
-## Local development
+## Installation and Configuration
 
-Requirements: Node.js 20 or newer.
+The supported runtime is **Node.js 24.x**, as pinned in `package.json` and used by the Vercel configuration.
 
 ```sh
+git clone https://github.com/dalamaa/GeckoReplay.git
+cd GeckoReplay
 npm ci
-npm run check
-npm run test:engine
-npm run test:historical
-npm run test:content
-npm run test:distribution
-npm start
+cp .env.example .env
 ```
 
-The local server runs at [http://localhost:4185](http://localhost:4185). `PORT=4185` is the primary local setting. `npm run dev`, `npm start` and `npm run preview` use the same configuration and fail instead of silently switching ports.
-
-Useful local commands:
-
-```sh
-npm run verify:api
-npm run generate:samples
-npm run preview:digest
-npm run preview:x -- --period=weekly
-```
-
-Digest previews are written to the ignored `data/digest-previews/` directory. No external email or X post is sent by preview commands.
-
-## Vercel deployment
-
-Import the GitHub repository into Vercel with the following settings:
-
-- **Framework preset:** Other
-- **Root directory:** repository root (`.`)
-- **Install command:** `npm ci`
-- **Build command:** `npm run build`
-- **Output directory:** `public`
-- **Node.js runtime:** Node.js 24.x, pinned in `package.json`
-
-`vercel.json` rewrites API, replay and confirmation paths to the serverless entry point while allowing static files in `public/` to be served directly. Direct immutable replay and card links remain valid on refresh. No custom domain, DNS, VPS or Nginx configuration is required.
-
-Before importing, install a Postgres integration from the [Vercel Marketplace](https://vercel.com/marketplace/category/database), preferably Neon, and add the production environment variables below. Vercel’s current guidance uses Marketplace providers for new Postgres projects; Vercel Postgres itself is no longer available for new projects.
-
-## Environment variables
-
-### Required for core functionality
+For fresh replay generation, supply a valid server-side CoinGecko credential in `.env`:
 
 ```text
-COINGECKO_API_KEY=          # server-side CoinGecko key
-COINGECKO_API_PLAN=pro     # or demo when using a Demo key
+COINGECKO_API_KEY=your-server-side-key
+COINGECKO_API_PLAN=pro
 COINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3
 ```
 
-### Required for durable Vercel production storage
+`COINGECKO_API_KEY` is mandatory for fresh collection. Use `COINGECKO_API_PLAN=demo` with the Demo base URL only when the account and requested endpoints support it. `POSTGRES_URL` is required for durable Vercel production storage but is optional for local JSON storage. Resend and X values are optional distribution credentials; they are not required to browse existing snapshots locally.
 
-```text
-POSTGRES_URL=              # injected by the installed Vercel Marketplace Postgres provider
+The remaining supported settings and their defaults are documented in `.env.example`. Keep `.env` local; it is ignored by Git.
+
+## Running the Application
+
+Start the local server with:
+
+```sh
+npm start
 ```
 
-Without `POSTGRES_URL`, local JSON storage remains available for development and the homepage/status endpoint clearly reports that subscriptions and delivery records are not durable in a serverless deployment.
+Open [http://localhost:4185](http://localhost:4185). `npm run dev` starts the same server with Node’s watch mode. The existing fresh-generation command is:
 
-### Optional deployment and scheduling configuration
-
-```text
-PUBLIC_BASE_URL=           # optional canonical https://... URL; otherwise the request/Vercel URL is used
-CRON_SECRET=               # required before calling the prepared digest cron endpoint
-DIGEST_TIMEZONE=UTC
+```sh
+npm run generate:samples
 ```
 
-The prepared endpoint is `/api/cron/digest?period=daily` or `?period=weekly` and requires `Authorization: Bearer $CRON_SECRET`. No Vercel cron schedule is activated in this repository.
+It uses one shared collected dataset and writes generated replay documents through the existing replay store. Use it only when fresh CoinGecko generation is intentionally required; the immutable files in `data/seed-replays/` are not regenerated by this command.
 
-### Optional email delivery
+## Testing and Verification
 
-```text
-RESEND_API_KEY=
-RESEND_FROM_EMAIL="GeckoReplay <digest@example.com>"
-EMAIL_TEST_RECIPIENT=
-```
-
-Email remains preview-only until both Resend values are configured. Subscriptions require explicit consent, confirmation and support tokenized unsubscribe links.
-
-### Optional X publishing
-
-```text
-X_PUBLISH_ENABLED=false
-X_API_ACCESS_TOKEN=
-```
-
-X publishing remains disabled unless both values explicitly enable it. Copy-ready X previews are available without credentials.
-
-Local-only configuration also includes `PORT=4185` and the replay collection limits in `.env.example`.
-
-## Known limitations
-
-- The included stories are historical seed snapshots, not a live market feed.
-- Solana coverage is a selected pool sample and can have incomplete candle coverage.
-- Email and X distribution require external credentials and provider setup.
-- No production schedule is enabled by default.
-- A browser-based visual review should be performed after the Vercel import; this repository was verified with local route, static, serverless-entry, data-integrity and formatter checks.
-
-## Verification
+The repository’s applicable checks are:
 
 ```sh
 npm run build
@@ -164,4 +148,35 @@ npm run test:content
 npm run test:distribution
 ```
 
-The tests validate the serverless entry syntax, immutable seed snapshots, detection engine, historical pool request isolation, editorial formatters, subscription lifecycle, share-image generation and X preview links. Invalid legacy snapshots are excluded from the repository and remain rejected by replay validation.
+For live API capability checks, configure the server-side key and run:
+
+```sh
+npm run verify:api
+```
+
+The verification script summarizes endpoint outcomes without printing the API key. Preview commands for digest and X content do not send external email or publish an external post.
+
+## Deployment and Optional Distribution Features
+
+The existing Vercel deployment uses the repository root, `npm ci`, `npm run build`, the `public` output directory and Node.js 24.x. `vercel.json` routes API, replay and confirmation paths to the serverless entry point while static files are served from `public`.
+
+When `POSTGRES_URL` is configured, production can store new validated replay documents, subscriptions and delivery records in Postgres. Without it, the deployment can still serve the bundled seed snapshots, but subscription and delivery records are not durable across serverless instances.
+
+Email is operational only when both `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are configured. Otherwise the application reports preview-only mode and does not present the public subscription form. The subscription implementation remains in the server. X publishing is disabled unless `X_PUBLISH_ENABLED=true` and `X_API_ACCESS_TOKEN` are both configured. Copy-ready X previews are available without external publishing. No production cron schedule is activated by default.
+
+## Hackathon Development
+
+The complete local Git history is non-shallow and contains five commits. The initial development commit is dated **2026-12-14**. The subsequent commits document Vercel runtime bundling, serverless startup hardening, include-file configuration and static framework detection. This README records only the dates and milestones present in the repository history.
+
+## Known Limitations
+
+- The four bundled seed snapshots are historical replays, not a live market feed.
+- Production freshness depends on recent generated snapshots, configured Postgres storage and valid CoinGecko access; otherwise the bundled historical snapshots remain available through their immutable IDs.
+- The market universe is a current discovery shortlist, not a historically reconstructed top-100 membership set.
+- Solana coverage is limited to a selected pool sample and can have incomplete candle coverage.
+- Email delivery, durable production subscriptions, X publishing and scheduling require optional external configuration.
+- The application does not claim historical network-wide Solana DEX volume, wallet activity or causal explanations for price movements.
+
+## Attribution
+
+Market and selected Solana pool data are provided through CoinGecko APIs. GeckoReplay preserves CoinGecko attribution in the application and labels selected Solana pool activity as sample data rather than network-wide volume.

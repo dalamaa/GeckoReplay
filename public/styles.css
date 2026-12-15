@@ -56,7 +56,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 h1, h2, h3 { letter-spacing: -.045em; }
 
-.home-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: 64px; align-items: end; padding: 40px 0 48px; }
+.home-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: 64px; align-items: center; padding: 32px 0; }
 
 .home-copy h1 { max-width: 600px; margin-bottom: 8px; font-size: clamp(38px, 5.8vw, 72px); line-height: .98; }
 
@@ -443,7 +443,7 @@ h1, h2, h3 { letter-spacing: -.045em; }
   .app-shell { padding-top: 30px; }
   .home-panel, .how-it-works { grid-template-columns: 1fr; gap: 28px; }
   .distribution-panel { grid-template-columns: 1fr; gap: 18px; }
-  .home-panel { padding-top: 20px; }
+  .home-panel { padding: 24px 0; }
   .home-copy h1 { font-size: clamp(38px, 11vw, 58px); }
   .home-lede { font-size: clamp(26px, 8vw, 36px); }
   .steps { gap: 8px; }
@@ -466,7 +466,7 @@ h1, h2, h3 { letter-spacing: -.045em; }
   .site-header { min-height: 62px; }
   .header-note { display: none; }
   .app-shell { width: min(100% - 24px, 640px); padding-bottom: 40px; }
-  .home-panel { padding-bottom: 32px; }
+  .home-panel { padding: 24px 0; }
   .how-it-works { padding-top: 24px; }
   .steps { grid-template-columns: 1fr; gap: 12px; }
   .steps li { grid-template-columns: 24px 1fr; align-items: start; gap: 10px; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 12px; }

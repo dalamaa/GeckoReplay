@@ -289,8 +289,8 @@ function renderHome() {
       <div class="home-copy">
         <p class="section-kicker">GeckoReplay</p>
         <h1>Life gets busy. Crypto doesn't stop.</h1>
-        <p class="home-lede">Catch up without the scroll.</p>
-        <p class="home-supporting">Catch up on the biggest moves, emerging trends and interesting developments you missed — without spending hours scrolling.</p>
+        <p class="home-lede">Catch up in 60 seconds.</p>
+        <p class="home-supporting">Swipe through the biggest crypto market developments you missed — without spending hours scrolling.</p>
       </div>
       <form class="start-panel" data-home-form>
         <div>
@@ -302,12 +302,12 @@ function renderHome() {
         <div>
           <p class="field-label">How much time do you have?</p>
           <div class="mode-options" role="group" aria-label="Reading mode">
-            <button type="button" class="mode-option" data-mode="quick" aria-pressed="false"><span><strong>60-second catch-up</strong><small>The essential stories first.</small></span><span class="radio-mark"></span></button>
-            <button type="button" class="mode-option selected" data-mode="full" aria-pressed="true"><span><strong>Full catch-up</strong><small>Overview, rankings and dated developments.</small></span><span class="radio-mark"></span></button>
+            <button type="button" class="mode-option selected" data-mode="quick" aria-pressed="true"><span><strong>60-second catch-up</strong><small>The essential stories first.</small></span><span class="radio-mark"></span></button>
+            <button type="button" class="mode-option" data-mode="full" aria-pressed="false"><span><strong>Full catch-up</strong><small>More stories and how they unfolded.</small></span><span class="radio-mark"></span></button>
           </div>
         </div>
         <button type="submit" class="button button-primary button-wide">Catch me up</button>
-        <p class="start-note">Built from persisted CoinGecko market observations and selected Solana pool candles.</p>
+        <p class="start-note">Built from historical market data and trading activity from selected Solana pools.</p>
       </form>
     </section>
     <section class="how-it-works">
@@ -320,7 +320,7 @@ function renderHome() {
     </section>
     <section class="solana-note">
       <div class="solana-orb" aria-hidden="true"></div>
-      <div><p class="section-kicker">Also on-chain</p><h2>Solana activity gets a seat at the table.</h2><p>When completed OHLCV data is available, monitored Solana pool activity appears alongside market developments—with its sample scope clearly labeled.</p></div>
+      <div><p class="section-kicker">Also on-chain</p><h2>See what happened on Solana, too.</h2><p>When completed OHLCV data is available, monitored Solana pool activity appears alongside market developments—with its sample scope clearly labeled.</p></div>
     </section>
     <section class="distribution-panel" aria-label="Email updates">
       <div class="distribution-intro"><p class="section-kicker">Future highlights</p><h2>Too busy to keep up?</h2><p>Get the most interesting crypto developments delivered to your inbox.</p><p class="distribution-status" data-email-status>Checking email delivery…</p></div>
@@ -339,7 +339,7 @@ function renderHome() {
     </section>`;
 
   let selectedPeriod = '7d';
-  let selectedMode = 'full';
+  let selectedMode = 'quick';
   app.querySelectorAll('[data-period]').forEach((button) => button.addEventListener('click', () => {
     selectedPeriod = button.dataset.period;
     app.querySelectorAll('[data-period]').forEach((item) => {
@@ -372,6 +372,8 @@ function renderHome() {
   }));
   fetch('/api/distribution/status', { headers: { Accept: 'application/json' } }).then((response) => response.json()).then((payload) => {
     const status = app.querySelector('[data-email-status]');
+    const subscriptionForm = app.querySelector('[data-subscribe-form]');
+    if (subscriptionForm && payload.emailMode !== 'live') subscriptionForm.hidden = true;
     if (status) status.textContent = [payload.message, payload.storageMessage].filter(Boolean).join(' ');
   }).catch(() => {
     const status = app.querySelector('[data-email-status]');
@@ -809,7 +811,8 @@ function renderReplay() {
   const hadPendingTransition = state.pendingTransition === 'rewind';
   state.pendingTransition = null;
   const deckCards = state.cardOrder.slice(state.index, state.index + 3).map((sourceIndex, offset) => renderCard(cards[sourceIndex], replay, sourceIndex, { active: offset === 0, stackPosition: offset })).reverse().join('');
-  app.innerHTML = `<section class="replay-page"><div class="replay-nav"><a href="/" class="back-link">← Home</a><div class="period-switcher">${PERIODS.map((period) => `<a class="period-link${period.key === replay.period ? ' current' : ''}" href="/replay/${period.key}?mode=${state.mode}">${escapeHtml(period.key === '24h' ? '24h' : period.key)}</a>`).join('')}</div><span class="snapshot-note">${escapeHtml(state.mode === 'quick' ? '60-second catch-up' : 'Full catch-up')}</span></div><div class="replay-heading"><div><p class="section-kicker">${escapeHtml(periodLabel(replay.period))}</p><h1>What happened while you were away.</h1></div><div class="heading-actions"><button type="button" class="icon-button" data-copy-replay="${escapeHtml(replay.replayId)}" aria-label="Copy replay link">↗</button>${shareMenu(replay)}</div></div><div class="mode-switcher" role="group" aria-label="Reading mode"><a class="mode-link${state.mode === 'quick' ? ' current' : ''}" href="/replay/${replay.period}?mode=quick">60-second catch-up</a><a class="mode-link${state.mode === 'full' ? ' current' : ''}" href="/replay/${replay.period}?mode=full">Full catch-up</a></div><div class="progress-block">${renderProgress(replay, state.index)}</div>${complete ? renderSummary(replay) : `<section class="deck-section"><div class="deck-instruction"><span>${escapeHtml(state.mode === 'quick' ? 'High-signal stories' : 'Summary first, then chronological developments')}</span><span>Swipe a card to move on</span></div>${!hasSeenSwipeHint() ? '<div class="swipe-hint" data-swipe-hint><span aria-hidden="true">↔</span> Drag either way to move through the replay</div>' : ''}<div class="deck" data-deck>${deckCards}</div><div class="deck-controls"><button type="button" class="button button-secondary" data-action="previous" ${state.index === 0 ? 'disabled' : ''}>← Previous</button><button type="button" class="button button-secondary" data-action="undo" ${state.reviewHistory.length ? '' : 'disabled'}>Undo</button><button type="button" class="button button-secondary" data-action="next">${state.index === total - 1 ? 'Finish replay' : 'Next'} →</button></div></section>`}${collection}</section>`;
+  const historicalLabel = `Historical replay: ${formatDate(replay.window.start, false)} – ${formatDate(replay.window.end, false)}`;
+  app.innerHTML = `<section class="replay-page"><div class="replay-nav"><a href="/" class="back-link">← Home</a><div class="period-switcher">${PERIODS.map((period) => `<a class="period-link${period.key === replay.period ? ' current' : ''}" href="/replay/${period.key}?mode=${state.mode}">${escapeHtml(period.key === '24h' ? '24h' : period.key)}</a>`).join('')}</div><span class="snapshot-note">${escapeHtml(state.mode === 'quick' ? '60-second catch-up' : 'Full catch-up')} · ${escapeHtml(historicalLabel)}</span></div><div class="replay-heading"><div><p class="section-kicker">${escapeHtml(periodLabel(replay.period))}</p><h1>What happened while you were away.</h1></div><div class="heading-actions"><button type="button" class="icon-button" data-copy-replay="${escapeHtml(replay.replayId)}" aria-label="Copy replay link">↗</button>${shareMenu(replay)}</div></div><div class="mode-switcher" role="group" aria-label="Reading mode"><a class="mode-link${state.mode === 'quick' ? ' current' : ''}" href="/replay/${replay.period}?mode=quick">60-second catch-up</a><a class="mode-link${state.mode === 'full' ? ' current' : ''}" href="/replay/${replay.period}?mode=full">Full catch-up</a></div><div class="progress-block">${renderProgress(replay, state.index)}</div>${complete ? renderSummary(replay) : `<section class="deck-section"><div class="deck-instruction"><span>${escapeHtml(state.mode === 'quick' ? 'High-signal stories' : 'Summary first, then chronological developments')}</span><span>Swipe a card to move on</span></div>${!hasSeenSwipeHint() ? '<div class="swipe-hint" data-swipe-hint><span aria-hidden="true">↔</span> Drag either way to move through the replay</div>' : ''}<div class="deck" data-deck>${deckCards}</div><div class="deck-controls"><button type="button" class="button button-secondary" data-action="previous" ${state.index === 0 ? 'disabled' : ''}>← Previous</button><button type="button" class="button button-secondary" data-action="undo" ${state.reviewHistory.length ? '' : 'disabled'}>Undo</button><button type="button" class="button button-secondary" data-action="next">${state.index === total - 1 ? 'Finish replay' : 'Next'} →</button></div></section>`}${collection}</section>`;
   bindReplayInteractions();
   if (hadPendingTransition) {
     const incoming = app.querySelector('.active-card.rewind-enter');
