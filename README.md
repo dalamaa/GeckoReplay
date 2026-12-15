@@ -1,28 +1,46 @@
 # GeckoReplay
 
-**Catch up on the crypto market in 60 seconds.**
+### Beyond the headlines. One swipe at a time.
 
-Life gets busy, but cryptocurrency markets never stop. GeckoReplay helps busy crypto enthusiasts catch up on the market developments they missed without spending hours reading news, checking charts or scrolling through social media.
+**Discover what other crypto recaps overlook — through engaging, bite-sized, Tinder-style market intelligence in just 60 seconds.**
 
-Choose how long you have been away and how much time you have. GeckoReplay transforms historical CoinGecko market data into interactive, evidence-backed market stories, including meaningful developments from selected Solana liquidity pools.
+The biggest opportunities in crypto aren't always in the headlines. Sometimes, they're hiding in the data.
 
-Live application: https://geckoreplay.vercel.app/
+While everyone else is reading the same market updates, GeckoReplay helps you uncover unusual trading activity, emerging patterns and overlooked market developments that could give you an edge.
 
-Hackathon: CoinGecko × Solana Long Tail Hackathon
+And we make discovering them as engaging as swiping through Tinder.
 
-Track: Analytics, Data & Media
+**Not another crypto news recap. A new way to discover market intelligence.**
 
-## Problem and Target Audience
+[Try GeckoReplay](https://geckoreplay.vercel.app/) · [Watch the 67-second demo](https://youtu.be/InEaFn7wLPE)
 
-GeckoReplay is for busy crypto enthusiasts who do not continuously monitor cryptocurrency markets. The product is designed for the moment when someone returns after sleeping, working or stepping away and wants context quickly.
+Built for the **CoinGecko × Solana Long Tail Hackathon — Analytics, Data & Media Track.**
 
-Conventional news coverage is useful for narrative and reporting, but it can be fragmented across publishers and is not organized around the exact period a reader missed. Current-price dashboards are useful for monitoring now, but they do not reconstruct what changed during a completed historical window. GeckoReplay compares matching historical observations, selects distinct market developments and presents the evidence as an interactive catch-up replay.
+## What could you be missing?
 
-GeckoReplay does not claim to be the first, only or most accurate product of its kind. Its differentiation is the combination of historical comparison, deterministic development detection, evidence panels, a short catch-up mode and a fuller replay in one consumer-facing flow.
+In one historical replay, GeckoReplay uncovered a striking divergence:
+
+- **+1,159.75%** trading volume in an individual SOL/USDC liquidity pool.
+- **−57.1%** combined trading activity across five monitored Solana pools.
+- Individual pool volume surged from **$205.75K to $2.59M**.
+
+While the broader monitored sample was experiencing declining activity, one pool was moving dramatically in the opposite direction.
+
+That's the kind of discovery you could easily miss in an ordinary market recap — and a reason to take a closer look.
+
+This is a genuine historical observation generated from CoinGecko on-chain data, not a prediction or a claim about network-wide Solana activity.
+
+**Discover more. Scroll less. Stay ahead of the noise.**
+
+## Why GeckoReplay is different
+
+GeckoReplay is for busy crypto enthusiasts who do not continuously monitor cryptocurrency markets. It reconstructs what changed during a completed historical window instead of presenting only current prices or a fragmented news feed.
+
+Its differentiation is the combination of matching-period historical comparisons, deterministic development detection, evidence panels, a short catch-up mode and a fuller replay in one consumer-facing flow. GeckoReplay does not claim to be the first, only or most accurate product of its kind.
 
 ## How GeckoReplay Works
 
-1. Choose one of the four replay periods: 24 hours, 3 days, 7 days or 30 days. The homepage defaults to 7 days.
+1. Choose one of four replay periods: 24 hours, 3 days, 7 days or 30 days. The homepage defaults to 7 days.
 2. Choose a reading mode. The homepage defaults to the 60-second catch-up.
 3. Swipe, use Previous/Next, or use keyboard arrow keys to move through the cards.
 
@@ -30,7 +48,7 @@ The 60-second catch-up ranks the validated story set, prioritizes high-signal su
 
 The full replay includes summary cards followed by dated developments in chronological order. Both modes preserve the selected period, story evidence, replay progress, undo behavior and reviewed-card collection.
 
-Each story can expose supporting statistics, source links and scope labels. Replay and card links can be copied or shared through the existing share menu. Card sharing also provides portrait and landscape downloadable story images. CoinGecko attribution remains visible on the application wherever its market data appears. Historical replays show their actual start and end dates in the replay metadata.
+Each story can expose supporting statistics, source links and scope labels. Replay and card links can be copied or shared through the existing share menu. Card sharing also provides portrait and landscape downloadable story images. Historical replays show their actual start and end dates in the replay metadata.
 
 ## Application Screenshots
 
@@ -55,6 +73,8 @@ The following examples come from the immutable 7-day replay `replay-7d-4c6e347c2
 - **Market context:** The global market-cap observation changed by approximately **−0.03%**. Six of 20 monitored assets gained; Bitcoin changed **−1.40%**, Ethereum **+1.24%** and Solana **−3.13%**. This is a historical comparison from CoinGecko global and monitored-asset observations, not a causal explanation.
 - **Distinct asset movement:** Litecoin was the largest monitored gainer at **+11.68%**. The replay ranks it against the other 20 monitored assets using matching-period historical price observations from `/coins/litecoin/market_chart/range` and the other monitored-asset range requests.
 - **Solana pool divergence:** One uniquely addressed **SOL / USDC** pool rose from **$205.75K** in the preceding equivalent period to **$2.59M**, a **+1,159.75%** change. At the same time, aggregate activity across the five selected pools fell from **$120.17M** to **$51.60M**, or **−57.1%**. This is selected-pool activity based on completed, non-overlapping OHLCV candles; it is not network-wide Solana volume and the data does not establish a cause.
+
+[Open the historical Solana pool divergence story](https://geckoreplay.vercel.app/r/replay-7d-4c6e347c2982/card/card-215b685f1325604b)
 
 ## How CoinGecko API Is Used
 
@@ -168,17 +188,21 @@ npm run verify:api
 
 The verification script summarizes endpoint outcomes without printing the API key. Preview commands for digest and X content do not send external email or publish an external post.
 
+## Sharing and Distribution
+
+Replay and card links can be copied or shared through the application’s share menu. Card sharing provides portrait and landscape downloadable story images, and supports native device sharing where the browser provides it. Preview endpoints generate digest and X content without sending email or publishing externally.
+
 ## Deployment and Optional Distribution Features
 
 The existing Vercel deployment uses the repository root, `npm ci`, `npm run build`, the `public` output directory and Node.js 24.x. `vercel.json` routes API, replay and confirmation paths to the serverless entry point while static files are served from `public`.
 
 When `POSTGRES_URL` is configured, production can store new validated replay documents, subscriptions and delivery records in Postgres. Without it, the deployment can still serve the bundled seed snapshots, but subscription and delivery records are not durable across serverless instances.
 
-Email is operational only when both `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are configured. Otherwise the application reports preview-only mode and does not present the public subscription form. The subscription implementation remains in the server. X publishing is disabled unless `X_PUBLISH_ENABLED=true` and `X_API_ACCESS_TOKEN` are both configured. Copy-ready X previews are available without external publishing. No production cron schedule is activated by default.
+Email delivery is live only when both `RESEND_API_KEY` and `RESEND_FROM_EMAIL` are configured. Otherwise the application stays in preview-only mode, does not send confirmation or digest email, and hides the public subscription form. X publishing is disabled unless `X_PUBLISH_ENABLED=true` and `X_API_ACCESS_TOKEN` are both configured. Copy-ready X previews are available without external publishing. No production cron schedule is activated by default.
 
 ## Hackathon Development
 
-The complete local Git history is non-shallow and contains five commits. The initial development commit is dated **2026-12-14**. The subsequent commits document Vercel runtime bundling, serverless startup hardening, include-file configuration and static framework detection. This README records only the dates and milestones present in the repository history.
+The complete local Git history is non-shallow. The initial development commit is dated **2026-12-14**. Subsequent commits document Vercel runtime bundling, serverless startup hardening, include-file configuration, static framework detection, final submission preparation, production screenshot capture and replay presentation corrections. This README records only the dates and milestones present in the repository history.
 
 ## Known Limitations
 
