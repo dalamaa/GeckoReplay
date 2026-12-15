@@ -401,6 +401,9 @@ function renderHome() {
 }
 
 function dayPosition(replay, card) {
+  if (cardIsSummary(card)) {
+    return ({ '24h': '24-hour overview', '3d': '3-day overview', '7d': '7-day overview', '30d': '30-day overview' })[replay.period] || 'Period overview';
+  }
   const start = new Date(replay.window.start).getTime();
   const observation = new Date(card.observationTimestamp).getTime();
   if (!Number.isFinite(start) || !Number.isFinite(observation)) return '';
@@ -653,6 +656,7 @@ function metricText(card) {
   if (!Number.isFinite(value)) return '—';
   if (unit === 'multiple') return `${value.toLocaleString('en-US', { maximumFractionDigits: 2 })}×`;
   if (unit === 'percentage-points') return `${value.toLocaleString('en-US', { maximumFractionDigits: 2 })} percentage points`;
+  if (unit === 'usd') return formatUsd(value);
   if (unit === 'percent') {
     const signed = card.primaryMetric.direction === 'up' ? '+' : card.primaryMetric.direction === 'down' ? '−' : '';
     return `${signed}${Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: 2 })}%`;
